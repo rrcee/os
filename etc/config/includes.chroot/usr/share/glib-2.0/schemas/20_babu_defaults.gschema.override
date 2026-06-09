@@ -1,0 +1,11 @@
+[org.gnome.desktop.interface]
+gtk-theme='Babu'
+icon-theme='elementary'
+font-name='Inter 10'
+
+[org.gnome.desktop.background]
+picture-uri='file:///usr/share/backgrounds/babu/default.png'
+picture-options='zoom'
+
+[org.pantheon.desktop.gala.appearance]
+button-layout='close:maximize'
