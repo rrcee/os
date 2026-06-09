@@ -1,0 +1,53 @@
+
+/* Babu OS GTK Theme Overrides */
+
+@define-color babu_purple rgb(72, 35, 122);
+@define-color babu_beige rgb(245, 245, 220);
+@define-color babu_pink rgb(255, 182, 193);
+
+window {
+    background-color: @babu_purple;
+    color: @babu_beige;
+}
+
+headerbar {
+    background: rgba(72, 35, 122, 0.7);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 182, 193, 0.3);
+    border-radius: 12px 12px 0 0;
+}
+
+.background {
+    background-image: linear-gradient(135deg, @babu_purple 0%, #2c164a 100%);
+}
+
+button {
+    border-radius: 8px;
+    background-color: rgba(245, 245, 220, 0.1);
+    color: @babu_beige;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    background-color: rgba(255, 182, 193, 0.4);
+}
+
+.popover {
+    background: rgba(72, 35, 122, 0.85);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 182, 193, 0.2);
+    border-radius: 15px;
+}
+
+/* Grainy texture overlay simulation */
+.background::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.05;
+    background-image: url('noise.png');
+    pointer-events: none;
+}
