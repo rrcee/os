@@ -1,0 +1,8 @@
+[org.gnome.desktop.interface]
+color-scheme='prefer-dark'
+gtk-theme='elementary'
+icon-theme='elementary'
+
+[org.pantheon.desktop.gala.appearance]
+shadow-opacity=0.2
+button-layout='close:menu'

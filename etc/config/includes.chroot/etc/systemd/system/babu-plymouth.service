@@ -1,0 +1,13 @@
+[Unit]
+Description=Babu OS Plymouth Boot Messages
+DefaultDependencies=no
+After=plymouth-start.service
+Before=sysinit.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/bin/babu-plymouth.sh
+RemainAfterExit=yes
+
+[Install]
+WantedBy=sysinit.target
