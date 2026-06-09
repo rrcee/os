@@ -1,0 +1,6 @@
+#!/bin/sh
+# Description: Enable Babu OS specific services
+
+echo "P: Begin executing enable-babu-services chroot hook..."
+
+systemctl enable babu-plymouth.service
