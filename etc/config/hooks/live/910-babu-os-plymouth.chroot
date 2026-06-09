@@ -1,0 +1,25 @@
+#!/bin/sh
+set -e
+
+echo "P: Configuring Plymouth messages for Babu OS..."
+
+mkdir -p /etc/babu-os
+cat > /etc/babu-os/plymouth-messages.txt <<EOF
+Loading vibes...
+Checking aura...
+Summoning productivity...
+Almost ready...
+EOF
+
+cat > /usr/local/bin/babu-os-boot-msg <<EOF
+#!/bin/sh
+# Script to display a random Babu OS boot message via plymouth
+if command -v plymouth > /dev/null; then
+    MSG=\$(shuf -n 1 /etc/babu-os/plymouth-messages.txt)
+    plymouth display-message --text "\$MSG"
+fi
+EOF
+chmod +x /usr/local/bin/babu-os-boot-msg
+
+# Enable the systemd service
+systemctl enable babu-os-boot-messages.service || true

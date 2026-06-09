@@ -1,0 +1,60 @@
+/* Babu OS Custom Styling */
+
+@define-color babu_purple #4B0082;
+@define-color babu_purple_light rgba(75, 0, 130, 0.7);
+@define-color babu_beige #F5F5DC;
+@define-color babu_pink #FFB6C1;
+
+/* GTK Core Overrides */
+@define-color theme_bg_color @babu_purple;
+@define-color theme_fg_color @babu_beige;
+@define-color theme_selected_bg_color @babu_pink;
+@define-color theme_selected_fg_color @babu_purple;
+@define-color accent_color @babu_pink;
+@define-color accent_bg_color @babu_pink;
+@define-color accent_fg_color @babu_purple;
+
+/* Global Window Styles */
+window {
+    border-radius: 12px;
+    background-color: @babu_purple;
+    color: @babu_beige;
+}
+
+/* Glassmorphism for Headerbars and Panels */
+headerbar, .titlebar, .panel, .app-notification, .popover {
+    background-color: @babu_purple_light;
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Rounded Buttons with Soft Hover */
+button {
+    border-radius: 10px;
+    background-image: none;
+    background-color: rgba(255, 255, 255, 0.1);
+    color: @babu_beige;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 0 5px @babu_pink;
+}
+
+button.suggested-action {
+    background-color: @babu_pink;
+    color: @babu_purple;
+}
+
+/* Grainy overlay simulation for specific containers */
+.babu-grain {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    opacity: 0.03;
+}
+
+/* Typography hints */
+* {
+    font-family: "Ubuntu", "Cantarell", sans-serif;
+}
