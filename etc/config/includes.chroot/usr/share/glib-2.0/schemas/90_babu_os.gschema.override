@@ -1,0 +1,15 @@
+[org.gnome.desktop.interface]
+color-scheme='prefer-dark'
+gtk-theme='Babu'
+icon-theme='elementary'
+font-name='Ubuntu 11'
+
+[org.pantheon.desktop.gala.appearance]
+button-layout='close:maximize'
+
+[org.gnome.desktop.background]
+picture-options='none'
+primary-color='#4B0082'
+
+[io.elementary.desktop.wingpanel]
+use-opaque-bars=false
