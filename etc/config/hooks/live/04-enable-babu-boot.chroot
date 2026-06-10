@@ -1,0 +1,4 @@
+#!/bin/sh
+
+echo "P: Enabling Babu OS boot messages service..."
+systemctl enable babu-boot.service

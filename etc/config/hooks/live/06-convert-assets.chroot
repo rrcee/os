@@ -1,0 +1,12 @@
+#!/bin/sh
+
+echo "P: Converting Babu OS SVG assets to PNG for compatibility..."
+
+if command -v rsvg-convert > /dev/null; then
+    rsvg-convert -f png -o /usr/share/plymouth/themes/babu/logo.png /usr/share/plymouth/themes/babu/logo.png.svg
+    rsvg-convert -f png -o /usr/share/backgrounds/babu-default.png /usr/share/backgrounds/babu-default.svg
+    rsvg-convert -f png -o /usr/share/backgrounds/babu-pink.png /usr/share/backgrounds/babu-pink.svg
+    rsvg-convert -f png -o /usr/share/backgrounds/babu-beige.png /usr/share/backgrounds/babu-beige.svg
+else
+    echo "W: rsvg-convert not found, boot logo and wallpapers might not display correctly."
+fi
