@@ -1,0 +1,15 @@
+[org.gnome.desktop.interface]
+color-scheme='prefer-dark'
+gtk-theme='io.elementary.stylesheet.blueberry'
+icon-theme='elementary'
+font-name='Inter 10'
+
+[org.gnome.desktop.background]
+picture-uri='file:///usr/share/backgrounds/babu-dynamic.xml'
+picture-uri-dark='file:///usr/share/backgrounds/babu-dynamic.xml'
+
+[io.elementary.desktop.wingpanel]
+use-transparency=true
+
+[io.elementary.stylesheet]
+accent-color='#FFB6C1'
