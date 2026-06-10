@@ -1,0 +1,25 @@
+/* Babu OS Custom Styles */
+
+/* Glassmorphism effect for headers and sidebars */
+.header-bar, .sidebar, .titlebar {
+    background-color: rgba(48, 25, 52, 0.7) !important; /* Deep Royal Purple with transparency */
+    backdrop-filter: blur(10px) brightness(1.1);
+    -gtk-recolor: true;
+}
+
+/* Rounded corners everywhere */
+window, .window-frame, .header-bar, .stack-switcher, button, entry {
+    border-radius: 12px !important;
+}
+
+/* Custom accent colors */
+:selected, .suggested-action {
+    background-color: #FFB6C1 !important; /* Soft Baby Pink */
+    color: #301934 !important; /* Deep Royal Purple text on pink */
+}
+
+/* Grainy texture overlay simulation */
+window {
+    background-image: radial-gradient(circle, rgba(245, 245, 220, 0.05) 1px, transparent 1px); /* Warm Beige grain */
+    background-size: 4px 4px;
+}

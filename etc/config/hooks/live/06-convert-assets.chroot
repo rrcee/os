@@ -1,0 +1,16 @@
+#!/bin/sh
+
+echo "P: Converting Babu OS SVG assets to PNG for compatibility..."
+
+# Install librsvg2-bin to get rsvg-convert if it's missing during build
+# In a real live-build, we would add this to package-lists,
+# but for the hook we can try to use what's available or assume it's there.
+
+if command -v rsvg-convert > /dev/null; then
+    rsvg-convert -f png -o /usr/share/plymouth/themes/babu/logo.png /usr/share/plymouth/themes/babu/logo.png.svg
+    rsvg-convert -f png -o /usr/share/backgrounds/babu-default.png /usr/share/backgrounds/babu-default.svg
+    rsvg-convert -f png -o /usr/share/backgrounds/babu-pink.png /usr/share/backgrounds/babu-pink.svg
+    rsvg-convert -f png -o /usr/share/backgrounds/babu-beige.png /usr/share/backgrounds/babu-beige.svg
+else
+    echo "W: rsvg-convert not found, boot logo and wallpapers might not display correctly."
+fi
