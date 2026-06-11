@@ -1,0 +1,6 @@
+#!/bin/sh
+
+echo "P: Setting Babu OS Plymouth theme..."
+if [ -x /usr/sbin/plymouth-set-default-theme ]; then
+    /usr/sbin/plymouth-set-default-theme babu || true
+fi
