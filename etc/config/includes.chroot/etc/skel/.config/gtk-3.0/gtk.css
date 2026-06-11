@@ -1,0 +1,37 @@
+/* Babu OS Glassmorphism and Grainy Texture */
+
+.window-frame, .ssd, .header-bar {
+    border-radius: 12px;
+    background: rgba(48, 25, 52, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 182, 193, 0.2);
+}
+
+.window-frame:backdrop {
+    background: rgba(48, 25, 52, 0.5);
+}
+
+/* Simulated Grainy Texture */
+@keyframes grain {
+  0%, 100% { transform:translate(0, 0) }
+  10% { transform:translate(-5%, -10%) }
+  20% { transform:translate(-15%, 5%) }
+  30% { transform:translate(7%, -25%) }
+  40% { transform:translate(-5%, 25%) }
+  50% { transform:translate(-15%, 10%) }
+  60% { transform:translate(15%, 0%) }
+  70% { transform:translate(0%, 15%) }
+  80% { transform:translate(3%, 35%) }
+  90% { transform:translate(-10%, 10%) }
+}
+
+/* This is a simplified CSS override to give a "personality" to the UI */
+button {
+    border-radius: 8px;
+    background-color: #F5F5DC;
+    color: #301934;
+}
+
+button:hover {
+    background-color: #FFB6C1;
+}
