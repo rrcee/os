@@ -1,0 +1,24 @@
+#!/bin/sh
+
+set -e
+
+echo "P: Converting SVG assets to PNG for compatibility..."
+
+# Install librsvg2-bin if not present
+apt-get update
+apt-get install -y librsvg2-bin
+
+# Convert logo
+rsvg-convert -w 256 -h 256 /usr/share/icons/babu-logo.svg -o /usr/share/icons/babu-logo.png
+
+# Convert wallpapers
+rsvg-convert -w 1920 -h 1080 /usr/share/backgrounds/babu-purple.svg -o /usr/share/backgrounds/babu-purple.png
+rsvg-convert -w 1920 -h 1080 /usr/share/backgrounds/babu-beige.svg -o /usr/share/backgrounds/babu-beige.png
+rsvg-convert -w 1920 -h 1080 /usr/share/backgrounds/babu-pink.svg -o /usr/share/backgrounds/babu-pink.png
+
+# Symlink for plymouth and other legacy components
+mkdir -p /usr/share/plymouth/themes/babu/
+cp /usr/share/icons/babu-logo.png /usr/share/plymouth/themes/babu/logo.png
+cp /usr/share/backgrounds/babu-purple.png /usr/share/plymouth/themes/babu/background.png
+
+echo "P: Asset conversion complete."

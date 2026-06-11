@@ -1,0 +1,15 @@
+#!/bin/sh
+
+set -e
+
+echo "P: Compiling GSettings schemas..."
+
+glib-compile-schemas /usr/share/glib-2.0/schemas/
+
+echo "P: Enabling babu-boot service..."
+systemctl enable babu-boot.service
+
+# Update Plymouth default theme
+update-alternatives --install /usr/share/plymouth/themes/default.plymouth default.plymouth /usr/share/plymouth/themes/babu/babu.plymouth 100
+update-alternatives --set default.plymouth /usr/share/plymouth/themes/babu/babu.plymouth
+update-initramfs -u
