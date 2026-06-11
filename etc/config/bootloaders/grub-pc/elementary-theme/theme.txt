@@ -1,7 +1,7 @@
 title-text: ""
 desktop-image: "background.png"
-desktop-color: "#000000"
-title-color: "#ffffff"
+desktop-color: "#301934"
+title-color: "#F5F5DC"
 title-font: "DejaVu Sans Bold 16"
 message-font: "Unifont Regular 16"
 

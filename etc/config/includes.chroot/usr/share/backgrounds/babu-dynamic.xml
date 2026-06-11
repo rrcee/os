@@ -1,0 +1,29 @@
+<background>
+  <static>
+    <duration>3600.0</duration>
+    <file>/usr/share/backgrounds/babu-default.png</file>
+  </static>
+  <transition>
+    <duration>5.0</duration>
+    <from>/usr/share/backgrounds/babu-default.png</from>
+    <to>/usr/share/backgrounds/babu-pink.png</to>
+  </transition>
+  <static>
+    <duration>3600.0</duration>
+    <file>/usr/share/backgrounds/babu-pink.png</file>
+  </static>
+  <transition>
+    <duration>5.0</duration>
+    <from>/usr/share/backgrounds/babu-pink.png</from>
+    <to>/usr/share/backgrounds/babu-beige.png</to>
+  </transition>
+  <static>
+    <duration>3600.0</duration>
+    <file>/usr/share/backgrounds/babu-beige.png</file>
+  </static>
+  <transition>
+    <duration>5.0</duration>
+    <from>/usr/share/backgrounds/babu-beige.png</from>
+    <to>/usr/share/backgrounds/babu-default.png</to>
+  </transition>
+</background>
