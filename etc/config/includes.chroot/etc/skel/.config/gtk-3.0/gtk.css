@@ -1,0 +1,39 @@
+/* Babu OS Custom Styles */
+
+/* Rounded corners for everything */
+* {
+    border-radius: 12px;
+}
+
+/* Glassmorphism effects */
+.window-frame, .header-bar, .popover, .menu {
+    background-color: rgba(48, 25, 52, 0.7); /* Deep Royal Purple with alpha */
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(245, 245, 220, 0.2); /* Warm Beige border */
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* Grainy texture overlay (simulated via subtle gradient) */
+.window-frame::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyBAMAAADsEZWCAAAAGFBMVEUAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAvD9EAAAAACHRSTlMA7v7+/v7+/v4p8p9mAAAAQUlEQVQ4y2NgQAX8DIyMTIwMDAn8DAycDAwMHAwM3AwMnAwMDAy8DAy8DAyMDAyMDAyMDAwMDAwMDAwMDAwMDAwM9AMAlS8C9S8R57AAAAAASUVORK5CYII=');
+    opacity: 0.05;
+    pointer-events: none;
+}
+
+/* Accent colors */
+.button.suggested-action, .entry:focus, .switch:checked {
+    background-color: #FFB6C1; /* Soft Baby Pink */
+    color: #301934;
+}
+
+/* Warm Beige for secondary elements */
+.label.dim-label {
+    color: #F5F5DC;
+    opacity: 0.8;
+}

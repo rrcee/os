@@ -1,0 +1,15 @@
+#!/bin/sh
+
+set -e
+
+# Convert SVG assets to PNG for compatibility where needed (like Plymouth)
+echo "Converting assets..."
+
+rsvg-convert -o /usr/share/backgrounds/babu-purple.png /usr/share/backgrounds/babu-purple.svg
+rsvg-convert -o /usr/share/backgrounds/babu-beige.png /usr/share/backgrounds/babu-beige.svg
+rsvg-convert -o /usr/share/plymouth/themes/babu/logo.png /usr/share/plymouth/themes/babu/logo.svg
+rsvg-convert -o /usr/share/plymouth/themes/babu/background.png /usr/share/plymouth/themes/babu/background.svg
+
+# Clean up SVGs if not needed
+# rm /usr/share/backgrounds/babu-purple.svg
+# rm /usr/share/backgrounds/babu-beige.svg
