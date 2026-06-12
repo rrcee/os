@@ -1,0 +1,13 @@
+#!/bin/sh
+
+set -e
+
+# Convert SVG assets to PNG for compatibility
+# This hook assumes SVG assets are placed in specific locations during build
+
+find /usr/share/plymouth/themes/babu -name "*.svg" | while read -r svg; do
+    png="${svg%.svg}.png"
+    if [ ! -f "$png" ]; then
+        rsvg-convert -o "$png" "$svg"
+    fi
+done
