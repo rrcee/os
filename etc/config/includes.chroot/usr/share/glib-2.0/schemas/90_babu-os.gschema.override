@@ -1,0 +1,22 @@
+[org.gnome.desktop.interface]
+gtk-theme='io.elementary.stylesheet.blueberry'
+icon-theme='elementary'
+font-name='Inter 10'
+document-font-name='Inter 10'
+monospace-font-name='Roboto Mono 10'
+color-scheme='prefer-dark'
+
+[org.gnome.desktop.background]
+picture-uri='file:///usr/share/backgrounds/babu-dynamic.xml'
+picture-uri-dark='file:///usr/share/backgrounds/babu-dynamic.xml'
+picture-options='zoom'
+
+[org.gnome.desktop.screensaver]
+picture-uri='file:///usr/share/backgrounds/babu/babu-purple.png'
+
+[io.elementary.desktop.wingpanel]
+use-transparency=true
+
+[io.elementary.desktop.plank]
+dock-items=['code.desktop', 'io.elementary.terminal.desktop', 'io.elementary.files.desktop', 'io.elementary.mail.desktop', 'io.elementary.calendar.desktop', 'io.elementary.music.desktop', 'io.elementary.camera.desktop', 'io.elementary.photos.desktop', 'io.elementary.videos.desktop', 'io.elementary.tasks.desktop', 'io.elementary.appcenter.desktop', 'io.elementary.switchboard.desktop']
+theme='Gtk+'

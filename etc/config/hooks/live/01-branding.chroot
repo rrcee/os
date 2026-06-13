@@ -1,0 +1,45 @@
+#!/bin/sh
+
+set -e
+
+echo "P: Updating system branding to Babu OS..."
+
+# Update /etc/os-release
+cat > /etc/os-release <<EOF
+PRETTY_NAME="Babu OS 1.0 (babu)"
+NAME="Babu OS"
+VERSION_ID="1.0"
+VERSION="1.0 (babu)"
+ID=babu
+ID_LIKE=ubuntu
+HOME_URL="https://babuos.org/"
+SUPPORT_URL="https://babuos.org/support/"
+BUG_REPORT_URL="https://babuos.org/issues/"
+PRIVACY_POLICY_URL="https://babuos.org/privacy/"
+VERSION_CODENAME=babu
+UBUNTU_CODENAME=noble
+LOGO=babu-logo
+EOF
+
+# Update /etc/lsb-release
+cat > /etc/lsb-release <<EOF
+DISTRIB_ID=Babu
+DISTRIB_RELEASE=1.0
+DISTRIB_CODENAME=babu
+DISTRIB_DESCRIPTION="Babu OS 1.0"
+EOF
+
+# Update hostname
+echo "babu" > /etc/hostname
+
+# Update issue
+cat > /etc/issue <<EOF
+Babu OS 1.0 \n \l
+Built Different.
+
+EOF
+
+cat > /etc/issue.net <<EOF
+Babu OS 1.0
+Built Different.
+EOF
