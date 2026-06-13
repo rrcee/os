@@ -1,0 +1,18 @@
+#!/bin/sh
+
+set -e
+
+# Update Ubiquity slideshow title and branding
+if [ -d "/usr/share/ubiquity-slideshow" ]; then
+    find /usr/share/ubiquity-slideshow -name "*.html" -exec sed -i 's/elementary OS/Babu OS/g' {} \;
+    find /usr/share/ubiquity-slideshow -name "*.html" -exec sed -i 's/Built Different./Babu OS: Built Different./g' {} \;
+fi
+
+# Set custom gsettings for ubiquity user if needed
+mkdir -p /usr/share/ubiquity/d-i/
+cat <<EOF > /usr/share/ubiquity/d-i/90_babu-os.gschema.override
+[org.gnome.desktop.interface]
+gtk-theme='io.elementary.stylesheet.blueberry'
+icon-theme='elementary'
+font-name='Inter 10'
+EOF

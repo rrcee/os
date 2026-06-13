@@ -1,0 +1,12 @@
+#!/bin/sh
+
+set -e
+
+# Convert SVG assets to PNG for compatibility
+if [ -d "/usr/share/backgrounds" ]; then
+    find /usr/share/backgrounds -name "*.svg" -exec sh -c 'rsvg-convert "$1" -o "${1%.svg}.png"' _ {} \;
+fi
+
+if [ -d "/usr/share/plymouth/themes/babu" ]; then
+    find /usr/share/plymouth/themes/babu -name "*.svg" -exec sh -c 'rsvg-convert "$1" -o "${1%.svg}.png"' _ {} \;
+fi
