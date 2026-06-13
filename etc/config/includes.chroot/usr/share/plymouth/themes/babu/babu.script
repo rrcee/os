@@ -1,0 +1,39 @@
+# Babu OS Plymouth Script
+
+# Deep Royal Purple: #301934
+# Warm Beige: #F5F5DC
+# Soft Baby Pink: #FFB6C1
+
+Window.SetBackgroundTopColor(0.188, 0.098, 0.204);    # #301934
+Window.SetBackgroundBottomColor(0.188, 0.098, 0.204); # #301934
+
+logo_image = Image("logo.png");
+logo_sprite = Sprite(logo_image);
+
+logo_sprite.SetX(Window.GetWidth() / 2 - logo_image.GetWidth() / 2);
+logo_sprite.SetY(Window.GetHeight() / 2 - logo_image.GetHeight() / 2);
+
+progress = 0;
+
+fun refresh_callback ()
+{
+  progress++;
+  opacity = 0.5 + 0.5 * Math.Sin(progress / 20);
+  logo_sprite.SetOpacity(opacity);
+}
+
+Plymouth.SetRefreshFunction (refresh_callback);
+
+# Message handling
+message_sprite = Sprite();
+message_sprite.SetX(Window.GetWidth() / 2);
+message_sprite.SetY(Window.GetHeight() * 0.75);
+
+fun message_callback (text)
+{
+  message_image = Image.Text(text, 1.0, 0.96, 0.96, 0.86); # Warm Beige
+  message_sprite.SetImage(message_image);
+  message_sprite.SetX(Window.GetWidth() / 2 - message_image.GetWidth() / 2);
+}
+
+Plymouth.SetMessageFunction(message_callback);

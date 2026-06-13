@@ -1,0 +1,14 @@
+#!/bin/sh
+set -e
+echo "P: Converting SVG assets to PNG..."
+if [ -f /usr/share/plymouth/themes/babu/logo.svg ]; then
+    rsvg-convert -w 256 -h 256 /usr/share/plymouth/themes/babu/logo.svg -o /usr/share/plymouth/themes/babu/logo.png
+fi
+
+if [ -f /usr/share/backgrounds/babu/babu-purple.svg ]; then
+    rsvg-convert -w 1920 -h 1080 /usr/share/backgrounds/babu/babu-purple.svg -o /usr/share/backgrounds/babu/babu-purple.png
+fi
+
+if [ -f /usr/share/backgrounds/babu/babu-beige.svg ]; then
+    rsvg-convert -w 1920 -h 1080 /usr/share/backgrounds/babu/babu-beige.svg -o /usr/share/backgrounds/babu/babu-beige.png
+fi

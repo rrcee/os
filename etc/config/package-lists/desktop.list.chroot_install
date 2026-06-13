@@ -5,3 +5,6 @@ elementary-standard
 
 @XORG_HWE
 @KERNEL_HEADERS
+
+# Babu OS dependencies
+librsvg2-bin
