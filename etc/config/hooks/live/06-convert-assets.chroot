@@ -1,0 +1,9 @@
+#!/bin/sh
+
+set -e
+
+# Convert SVG assets to PNG for Plymouth and other components
+if command -v rsvg-convert >/dev/null 2>&1; then
+    find /usr/share/backgrounds/ -name "*.svg" -exec sh -c 'rsvg-convert "$1" -o "${1%.svg}.png"' _ {} \;
+    find /usr/share/plymouth/themes/babu/ -name "*.svg" -exec sh -c 'rsvg-convert "$1" -o "${1%.svg}.png"' _ {} \;
+fi

@@ -1,0 +1,17 @@
+#!/bin/sh
+
+set -e
+
+echo "Updating ubiquity branding..."
+
+# Replace elementary branding in ubiquity slideshow
+if [ -d /usr/share/ubiquity-slideshow ]; then
+    find /usr/share/ubiquity-slideshow -type f -exec sed -i 's/elementary OS/Babu OS/g' {} +
+fi
+
+# Replace branding in system settings (distributor-logo)
+# This assumes we will provide these icons in includes.chroot or they are already there
+# For now, we at least update the text where possible
+if [ -d /usr/share/ubiquity ]; then
+     find /usr/share/ubiquity -type f -exec sed -i 's/elementary OS/Babu OS/g' {} +
+fi

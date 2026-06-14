@@ -1,0 +1,12 @@
+/* Glassmorphism and Grainy textures for GTK 3.0 */
+/* Note: backdrop-filter is not supported in GTK 3, so we use a semi-transparent background */
+window.background {
+    background-color: rgba(48, 25, 52, 0.8); /* Deep Royal Purple with alpha */
+    border-radius: 12px;
+}
+
+/* Simulated grain texture using a radial gradient */
+.grain-texture {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 0);
+    background-size: 4px 4px;
+}

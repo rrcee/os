@@ -1,0 +1,11 @@
+/* Glassmorphism and Grainy textures for GTK 4.0 */
+window {
+    background: rgba(48, 25, 52, 0.8);
+    backdrop-filter: blur(20px);
+    border-radius: 12px;
+}
+
+.grainy {
+    background-image: radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 0);
+    background-size: 3px 3px;
+}
