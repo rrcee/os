@@ -1,0 +1,24 @@
+/* Babu OS Glassmorphism and Grainy Texture for GTK 4 */
+
+window, .dialog, .popover {
+    border-radius: 12px;
+    background: rgba(48, 25, 52, 0.7); /* Deep Royal Purple with opacity */
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Simulated grainy texture using a pseudo-element is harder in GTK 4,
+   but we can apply a background image overlay to certain elements */
+
+@define-color babu_purple #301934;
+@define-color babu_beige #F5F5DC;
+@define-color babu_pink #FFB6C1;
+
+button.suggested-action {
+    background-color: @babu_pink;
+    color: @babu_purple;
+}
+
+headerbar {
+    border-radius: 12px 12px 0 0;
+}

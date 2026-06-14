@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Babu OS
+Description=A playful, personality-driven boot screen for Babu OS.
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/babu
+ScriptFile=/usr/share/plymouth/themes/babu/babu.script

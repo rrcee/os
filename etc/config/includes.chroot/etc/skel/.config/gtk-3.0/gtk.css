@@ -1,0 +1,33 @@
+/* Babu OS Glassmorphism and Grainy Texture for GTK 3 */
+
+.window-frame, .header-bar, .popover, .card {
+    border-radius: 12px;
+    background: rgba(48, 25, 52, 0.7); /* Deep Royal Purple with opacity */
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Simulated grainy texture */
+.window-frame::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADIAAAAyCAMAAAAp4XiDAAAAUVBMVEWFhYWDg4N3d3dtbW1mzN3M3M7MzMzMjIynp6empaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaWlpaV7uYnSAAAAGXRSTlMAEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAf8pWEAAAAB3RSTlMAAQIDBAUGBwgICQkKCgsLCwwMDQ0ODg8PEBAREhITExQUFRYWFhcYGRkaGhscHB0eHh8gISIjJCUmJycpKSkqKisuLzAyMzM0NTY3Nzg5Ojo7PD0+P0BBQkNERUZHSElKS0xNTk9QUVJTVFVWV1hZWltcXV5fYGFjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXp7fH1+f4CBgoOEhYaHiImKi4yNjo+QkZKTlJWWl5iZmpucnZ6foKGio6SlpqeoqaqrrK2ur7CxsrO0tba3uLm6u7y9vr+AwcLDxMXGx8jJysvMzc7P0NHS09TV1tfY2drb3N3e3+Dh4uPk5ebn6Onq6+zt7u/w8fLz9PX29/j5+vv8/f7/9mS10AAAAAFiS0dEAIgFHUgAAAAJcEhZcwAACxMAAAsTAQCanBgAAAAHdElNRQflCAwKDC8yNx9cAAAAO0lEQVQ4y2NgwA0YmRghAEMmJghA5TIxQwCGTEwQgMplYoYADJmYIACVy8QMARgyMUEAKpeJGQIwZGKCAGYGAAnvAF9Oue9XAAAAAElFTkSuQmCC');
+    opacity: 0.05;
+    pointer-events: none;
+    border-radius: 12px;
+}
+
+/* Custom Babu OS Colors */
+@define-color babu_purple #301934;
+@define-color babu_beige #F5F5DC;
+@define-color babu_pink #FFB6C1;
+
+button.suggested-action {
+    background-color: @babu_pink;
+    color: @babu_purple;
+}

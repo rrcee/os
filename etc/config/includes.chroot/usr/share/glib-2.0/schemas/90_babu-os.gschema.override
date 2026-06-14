@@ -1,0 +1,29 @@
+[org.gnome.desktop.interface]
+color-scheme='prefer-dark'
+gtk-theme='io.elementary.stylesheet.blueberry'
+icon-theme='elementary'
+font-name='Inter 10'
+document-font-name='Inter 10'
+monospace-font-name='Roboto Mono 10'
+
+[org.gnome.desktop.background]
+picture-uri='file:///usr/share/backgrounds/babu-dynamic.xml'
+picture-uri-dark='file:///usr/share/backgrounds/babu-dynamic.xml'
+
+[org.gnome.desktop.wm.preferences]
+button-layout='close,minimize,maximize:menu'
+titlebar-font='Inter Bold 10'
+
+[io.elementary.desktop.wingpanel]
+use-opaque-bars=false
+
+[io.elementary.desktop.plank.docksettings]
+hide-mode='intelligent'
+icon-size=48
+theme='Matte'
+
+[org.gnome.desktop.wm.keybindings]
+panel-main-menu=['<Super>space']
+
+[org.gnome.desktop.interface]
+enable-animations=true

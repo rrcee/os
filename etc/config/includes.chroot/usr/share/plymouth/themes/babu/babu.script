@@ -1,0 +1,34 @@
+# Babu OS Plymouth Script
+
+# Colors
+Window.SetBackgroundTopColor(0.18, 0.10, 0.20); # Deep Royal Purple
+Window.SetBackgroundBottomColor(0.12, 0.06, 0.13);
+
+# Logo
+logo.image = Image("logo.png");
+logo.sprite = Sprite(logo.image);
+logo.sprite.SetX(Window.GetWidth()  / 2 - logo.image.GetWidth()  / 2);
+logo.sprite.SetY(Window.GetHeight() / 2 - logo.image.GetHeight() / 2);
+logo.sprite.SetOpacity(1);
+
+# Animation state
+anim.angle = 0;
+
+fun refresh_callback () {
+  anim.angle += 0.05;
+  logo.sprite.SetOpacity(0.7 + 0.3 * Math.Sin(anim.angle));
+}
+
+Plymouth.SetRefreshFunction(refresh_callback);
+
+# Message handling
+message_sprite = Sprite();
+message_sprite.SetY(Window.GetHeight() * 0.8);
+
+fun message_callback (text) {
+  my_image = Image.Text(text, 1, 1, 1); # White text
+  message_sprite.SetImage(my_image);
+  message_sprite.SetX(Window.GetWidth() / 2 - my_image.GetWidth() / 2);
+}
+
+Plymouth.SetMessageFunction(message_callback);
