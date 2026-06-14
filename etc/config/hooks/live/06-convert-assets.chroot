@@ -1,0 +1,13 @@
+#!/bin/sh
+
+set -e
+
+echo "Converting SVG assets to PNG..."
+
+# Backgrounds
+rsvg-convert -f png -o /usr/share/backgrounds/babu-primary.png /usr/share/backgrounds/babu-primary.svg
+rsvg-convert -f png -o /usr/share/backgrounds/babu-secondary.png /usr/share/backgrounds/babu-secondary.svg
+rsvg-convert -f png -o /usr/share/backgrounds/babu-accent.png /usr/share/backgrounds/babu-accent.svg
+
+# Plymouth Logo
+rsvg-convert -f png -o /usr/share/plymouth/themes/babu/logo.png /usr/share/plymouth/themes/babu/logo.svg

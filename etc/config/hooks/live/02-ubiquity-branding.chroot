@@ -1,0 +1,12 @@
+#!/bin/sh
+
+set -e
+
+echo "Setting up Babu OS installer branding..."
+
+# This hook can be used to customize ubiquity-slideshow or other installer components
+# For now, we'll just ensure some basic paths exist or provide placeholders
+mkdir -p /usr/share/ubiquity-slideshow
+
+# We might want to link or copy custom slideshow assets here if we had them.
+# For Babu OS, we'll keep it simple for now.
