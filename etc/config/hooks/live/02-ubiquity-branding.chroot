@@ -1,0 +1,13 @@
+#!/bin/sh
+
+set -e
+
+# Replace elementary OS branding in ubiquity slideshow
+if [ -d /usr/share/ubiquity-slideshow ]; then
+    find /usr/share/ubiquity-slideshow -type f -exec sed -i 's/elementary OS/Babu OS/g' {} +
+fi
+
+# Replace icons/pixmaps if they exist (generic approach)
+if [ -d /usr/share/ubiquity/pixmaps ]; then
+    find /usr/share/ubiquity/pixmaps -type f -name "*elementary*" -exec sh -c 'new=$(echo $1 | sed "s/elementary/babu/"); mv "$1" "$new"' _ {} \;
+fi

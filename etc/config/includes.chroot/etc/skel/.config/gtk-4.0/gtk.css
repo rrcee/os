@@ -1,0 +1,9 @@
+.background {
+    background-color: rgba(48, 25, 52, 0.7);
+    background-image: url("grainy-texture.png");
+    border-radius: 12px;
+}
+
+window.csd {
+    border-radius: 12px;
+}
