@@ -1,0 +1,29 @@
+/* Glassmorphism and Grainy textures for Babu OS */
+
+.background {
+    background-color: #301934; /* Deep Royal Purple */
+    background-image: url("file:///usr/share/backgrounds/grain.png");
+}
+
+/* Glassmorphism for header bars and panels */
+headerbar, .titlebar, .panel {
+    background: rgba(48, 25, 52, 0.7);
+    /* backdrop-filter: blur(10px); GTK 4 has better support but often requires specific widget implementation */
+    border-bottom: 1px solid rgba(255, 182, 193, 0.2); /* Soft Baby Pink accent */
+    border-radius: 12px 12px 0 0;
+}
+
+window {
+    border-radius: 12px;
+}
+
+/* Accent colors */
+selection {
+    background-color: #FFB6C1; /* Soft Baby Pink */
+    color: #301934;
+}
+
+button.suggested-action {
+    background-color: #FFB6C1;
+    color: #301934;
+}

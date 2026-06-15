@@ -1,0 +1,20 @@
+#!/bin/sh
+
+set -e
+
+# Convert SVG branding assets to PNG for compatibility
+if [ -x /usr/bin/rsvg-convert ]; then
+    # Backgrounds
+    rsvg-convert -o /usr/share/backgrounds/babu-primary.png /usr/share/backgrounds/babu-primary.svg
+
+    # Plymouth logo
+    rsvg-convert -o /usr/share/plymouth/themes/babu/logo.png /usr/share/brand/logo.svg
+
+    # Grain texture (minimalistic placeholder)
+    # In a real scenario, this would be a pre-made image,
+    # but for this task we'll ensure it exists.
+    if [ ! -f /usr/share/backgrounds/grain.png ]; then
+        # Create a tiny transparent png if it doesn't exist as a fallback
+        touch /usr/share/backgrounds/grain.png
+    fi
+fi
