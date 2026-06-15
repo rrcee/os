@@ -1,0 +1,25 @@
+# Gradient Background
+Window.SetBackgroundTopColor(0.188, 0.098, 0.204); # #301934
+Window.SetBackgroundBottomColor(1.0, 0.714, 0.757); # #FFB6C1
+
+logo.image = Image("logo.png");
+logo.sprite = Sprite(logo.image);
+logo.sprite.SetX(Window.GetWidth() / 2 - logo.image.GetWidth() / 2);
+logo.sprite.SetY(Window.GetHeight() / 2 - logo.image.GetHeight() / 2);
+
+fun refresh_callback () {
+    time++;
+    opacity = (Math.Sin(time / 20) + 1) / 2;
+    logo.sprite.SetOpacity(opacity);
+}
+Plymouth.SetRefreshFunction(refresh_callback);
+
+message_sprite = Sprite();
+message_sprite.SetX(100);
+message_sprite.SetY(100);
+
+fun display_message_callback (text) {
+    message_image = Image.Text(text, 1, 1, 1);
+    message_sprite.SetImage(message_image);
+}
+Plymouth.SetMessageFunction(display_message_callback);
