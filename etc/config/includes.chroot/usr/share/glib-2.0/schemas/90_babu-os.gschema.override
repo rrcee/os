@@ -1,0 +1,14 @@
+[org.gnome.desktop.interface]
+gtk-theme='io.elementary.stylesheet.blueberry'
+font-name='Inter 10'
+monospace-font-name='Roboto Mono 10'
+
+[org.gnome.desktop.wm.preferences]
+button-layout='close,minimize,maximize:menu'
+
+[net.launchpad.plank.dock.settings]
+theme='Matte'
+
+[org.gnome.desktop.background]
+picture-uri='file:///usr/share/backgrounds/babu-dynamic.xml'
+picture-uri-dark='file:///usr/share/backgrounds/babu-dynamic.xml'

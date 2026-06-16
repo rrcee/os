@@ -1,0 +1,9 @@
+window {
+    border-radius: 12px;
+    background-color: rgba(48, 25, 52, 0.8);
+    background-image: url("grainy-texture.png");
+}
+
+.titlebar {
+    background: rgba(255, 182, 193, 0.2);
+}
