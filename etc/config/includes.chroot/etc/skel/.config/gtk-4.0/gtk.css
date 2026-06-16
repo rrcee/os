@@ -1,0 +1,18 @@
+/* Babu OS Visual Overrides */
+
+/* Rounded Corners */
+window, .background {
+    border-radius: 12px;
+}
+
+/* Glassmorphism Effect */
+.glass, .panel, .dock {
+    background: rgba(48, 25, 52, 0.7);
+    backdrop-filter: blur(10px);
+}
+
+/* Grainy Texture Overlay */
+window {
+    background-image: url("grainy-texture.png");
+    background-repeat: repeat;
+}

@@ -1,0 +1,16 @@
+#!/bin/sh
+
+set -e
+
+# Convert SVG assets to PNG
+if command -v rsvg-convert > /dev/null; then
+    rsvg-convert -f png -o /usr/share/backgrounds/babu-primary.png /usr/share/backgrounds/babu-primary.svg
+    rsvg-convert -f png -o /usr/share/backgrounds/babu-secondary.png /usr/share/backgrounds/babu-secondary.svg
+    rsvg-convert -f png -o /usr/share/plymouth/themes/babu/logo.png /usr/share/plymouth/themes/babu/logo.svg
+
+    # Textures for GTK
+    # Note: We need to find where they are in the chroot.
+    # They should be in /etc/skel/.config/gtk-x.0/
+    rsvg-convert -f png -o /etc/skel/.config/gtk-3.0/grainy-texture.png /etc/skel/.config/gtk-3.0/grainy-texture.svg
+    rsvg-convert -f png -o /etc/skel/.config/gtk-4.0/grainy-texture.png /etc/skel/.config/gtk-4.0/grainy-texture.svg
+fi
