@@ -1,0 +1,14 @@
+#!/bin/sh
+
+set -e
+
+# Replace elementary OS with Babu OS in ubiquity slides
+if [ -d /usr/share/ubiquity-slideshow ]; then
+    find /usr/share/ubiquity-slideshow -type f -exec sed -i 's/elementary OS/Babu OS/g' {} +
+fi
+
+# Brand ubiquity if present
+if [ -d /usr/share/ubiquity/pixmaps ]; then
+    # We should ideally provide our own pixmaps, but for now we just rename references if any
+    find /usr/share/ubiquity/pixmaps -type f -exec sed -i 's/elementary/babu/g' {} +
+fi
