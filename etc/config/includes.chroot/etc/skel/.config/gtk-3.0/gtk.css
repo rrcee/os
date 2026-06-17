@@ -1,0 +1,30 @@
+/* Babu OS GTK Theme Overrides */
+
+/* Rounded corners */
+window, .background, .titlebar, button, entry, .popover {
+    border-radius: 12px;
+}
+
+/* Glassmorphism effects */
+.panel, .dock, .popover, .client-side-decoration {
+    background-color: rgba(48, 25, 52, 0.7); /* Deep Royal Purple with alpha */
+    backdrop-filter: blur(20px);
+}
+
+/* Grainy texture overlay (simulated with a subtle gradient or pattern if possible,
+   but usually requires a real image. For now, we'll use a CSS noise pattern) */
+.background {
+    background-image: linear-gradient(rgba(48, 25, 52, 0.95), rgba(48, 25, 52, 0.95)), url("grain.png");
+    background-blend-mode: overlay;
+}
+
+/* Accent colors */
+selection {
+    background-color: #FFB6C1; /* Soft Baby Pink */
+    color: #301934;
+}
+
+.suggested-action {
+    background-color: #301934;
+    color: #F5F5DC; /* Warm Beige */
+}

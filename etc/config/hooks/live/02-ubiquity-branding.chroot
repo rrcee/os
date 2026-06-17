@@ -1,0 +1,13 @@
+#!/bin/sh
+
+set -e
+
+# Replace elementary OS with Babu OS in ubiquity (installer) slideshow and other places
+if [ -d /usr/share/ubiquity-slideshow ]; then
+    find /usr/share/ubiquity-slideshow -type f -exec sed -i 's/elementary OS/Babu OS/g' {} +
+fi
+
+# Try to replace some branding pixmaps if they exist (rough approach)
+if [ -d /usr/share/ubiquity/pixmaps ]; then
+    find /usr/share/ubiquity/pixmaps -type f -name "*.png" -exec sed -i 's/elementary/babu/g' {} +
+fi

@@ -1,0 +1,29 @@
+<background>
+  <static>
+    <duration>3600.0</duration>
+    <file>/usr/share/backgrounds/babu-primary.svg</file>
+  </static>
+  <transition>
+    <duration>5.0</duration>
+    <from>/usr/share/backgrounds/babu-primary.svg</from>
+    <to>/usr/share/backgrounds/babu-secondary.svg</to>
+  </transition>
+  <static>
+    <duration>3600.0</duration>
+    <file>/usr/share/backgrounds/babu-secondary.svg</file>
+  </static>
+  <transition>
+    <duration>5.0</duration>
+    <from>/usr/share/backgrounds/babu-secondary.svg</from>
+    <to>/usr/share/backgrounds/babu-accent.svg</to>
+  </transition>
+  <static>
+    <duration>3600.0</duration>
+    <file>/usr/share/backgrounds/babu-accent.svg</file>
+  </static>
+  <transition>
+    <duration>5.0</duration>
+    <from>/usr/share/backgrounds/babu-accent.svg</from>
+    <to>/usr/share/backgrounds/babu-primary.svg</to>
+  </transition>
+</background>

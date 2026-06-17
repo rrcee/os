@@ -1,0 +1,11 @@
+#!/bin/sh
+
+set -e
+
+# Convert SVG assets to PNG inside the chroot
+if command -v rsvg-convert >/dev/null 2>&1; then
+    rsvg-convert -w 256 -h 256 /usr/share/pixmaps/babu-logo.svg -o /usr/share/pixmaps/babu-logo.png
+    rsvg-convert -w 256 -h 256 /usr/share/pixmaps/babu-logo.svg -o /usr/share/plymouth/themes/babu/logo.png
+    rsvg-convert /etc/skel/.config/gtk-3.0/grainy-texture.svg -o /etc/skel/.config/gtk-3.0/grain.png
+    rsvg-convert /etc/skel/.config/gtk-4.0/grainy-texture.svg -o /etc/skel/.config/gtk-4.0/grain.png
+fi
