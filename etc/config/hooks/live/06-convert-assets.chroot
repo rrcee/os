@@ -1,0 +1,22 @@
+#!/bin/sh
+
+set -e
+
+# Function to convert SVG to PNG
+convert_svg() {
+    input="$1"
+    output="${input%.svg}.png"
+    if [ -f "$input" ]; then
+        rsvg-convert -a -w 1920 "$input" -o "$output" || rsvg-convert -a "$input" -o "$output"
+    fi
+}
+
+# Convert assets
+convert_svg /usr/share/backgrounds/babu-wallpaper.svg
+convert_svg /usr/share/backgrounds/babu-secondary.svg
+convert_svg /usr/share/pixmaps/babu-logo.svg
+convert_svg /usr/share/plymouth/themes/babu/logo.svg
+
+# Convert grainy textures for GTK
+rsvg-convert -a /etc/skel/.config/gtk-3.0/grainy-texture.svg -o /etc/skel/.config/gtk-3.0/grainy-texture.png
+rsvg-convert -a /etc/skel/.config/gtk-4.0/grainy-texture.svg -o /etc/skel/.config/gtk-4.0/grainy-texture.png

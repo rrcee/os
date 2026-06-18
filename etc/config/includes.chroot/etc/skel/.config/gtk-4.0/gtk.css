@@ -1,0 +1,18 @@
+/* Babu OS Styles */
+
+/* Rounded Corners */
+window, .window-frame {
+    border-radius: 12px;
+}
+
+/* Glassmorphism */
+headerbar, .titlebar, .background {
+    background: rgba(48, 25, 52, 0.8);
+    backdrop-filter: blur(10px);
+}
+
+/* Grainy Texture Overlay */
+.background {
+    background-image: url("grainy-texture.png");
+    background-repeat: repeat;
+}

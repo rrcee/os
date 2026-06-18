@@ -5,3 +5,7 @@ elementary-standard
 
 @XORG_HWE
 @KERNEL_HEADERS
+
+fonts-inter
+fonts-roboto
+librsvg2-bin
