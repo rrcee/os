@@ -1,0 +1,12 @@
+/* Babu OS Glassmorphism and Grainy Texture */
+.background {
+    background-image: url("grainy-texture.png");
+    background-repeat: repeat;
+}
+
+window.csd,
+.window-frame {
+    border-radius: 12px;
+    background-color: rgba(48, 25, 52, 0.7); /* Deep Royal Purple with transparency */
+    backdrop-filter: blur(10px);
+}
