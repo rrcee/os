@@ -1,0 +1,13 @@
+[Unit]
+Description=Babu OS Fun Boot Messages
+After=plymouth-start.service
+Before=display-manager.service
+Conflicts=display-manager.service
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/babu-boot-messages.sh
+Restart=always
+
+[Install]
+WantedBy=sysinit.target

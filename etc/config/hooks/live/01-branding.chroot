@@ -1,0 +1,50 @@
+#!/bin/sh
+
+set -e
+
+# Update os-release
+cat <<EOF > /etc/os-release
+PRETTY_NAME="Babu OS 1.0 (babu)"
+NAME="Babu OS"
+VERSION_ID="1.0"
+VERSION="1.0 (babu)"
+ID=babu
+ID_LIKE=ubuntu
+HOME_URL="https://babu-os.org/"
+SUPPORT_URL="https://babu-os.org/"
+BUG_REPORT_URL="https://babu-os.org/"
+PRIVACY_POLICY_URL="https://babu-os.org/"
+VERSION_CODENAME=babu
+UBUNTU_CODENAME=noble
+LOGO=babu-logo
+EOF
+
+# Update lsb-release
+cat <<EOF > /etc/lsb-release
+DISTRIB_ID=Babu
+DISTRIB_RELEASE=1.0
+DISTRIB_CODENAME=babu
+DISTRIB_DESCRIPTION="Babu OS 1.0"
+EOF
+
+# Update issue
+printf "Babu OS 1.0 \\\\n \\\\l\n\n" > /etc/issue
+printf "Babu OS 1.0\n" > /etc/issue.net
+
+# Set hostname
+echo "babu" > /etc/hostname
+
+# Ubiquity branding
+if [ -d /usr/share/ubiquity-slideshow ]; then
+    find /usr/share/ubiquity-slideshow -type f -exec sed -i 's/elementary OS/Babu OS/g' {} +
+fi
+
+# Replace icons/logos in ubiquity if they exist
+# We use sed to replace "elementary" with "babu" in filenames but only if they are not system paths
+if [ -d /usr/share/ubiquity/pixmaps ]; then
+    # Instead of renaming which might break hardcoded paths in ubiquity,
+    # we'll replace the content if it's textual or keep it as is if it's binary for now,
+    # or just replace "elementary" with "Babu" in the branding strings.
+    # For now, let's just do a string replacement in some config files if any.
+    find /usr/share/ubiquity/pixmaps -type f -exec sed -i 's/elementary OS/Babu OS/g' {} + 2>/dev/null || true
+fi

@@ -1,0 +1,12 @@
+#!/bin/sh
+
+set -e
+
+# Install and set Babu Plymouth theme
+if [ -f /usr/share/plymouth/themes/babu/babu.plymouth ]; then
+    update-alternatives --install /usr/share/plymouth/themes/default.plymouth default.plymouth /usr/share/plymouth/themes/babu/babu.plymouth 100
+    update-alternatives --set default.plymouth /usr/share/plymouth/themes/babu/babu.plymouth
+fi
+
+# Update initramfs (though live-build usually handles this)
+# update-initramfs -u
