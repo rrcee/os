@@ -1,0 +1,26 @@
+#!/bin/sh
+
+set -e
+
+# Convert SVG assets to PNG
+# Backgrounds
+for svg in /usr/share/backgrounds/*.svg; do
+    if [ -f "$svg" ]; then
+        png="${svg%.svg}.png"
+        rsvg-convert -w 1920 -h 1080 -f png -o "$png" "$svg"
+    fi
+done
+
+# Plymouth logo
+if [ -f /usr/share/plymouth/themes/babu/logo.svg ]; then
+    rsvg-convert -w 128 -h 128 -f png -o /usr/share/plymouth/themes/babu/logo.png /usr/share/plymouth/themes/babu/logo.svg
+fi
+
+# Grainy texture for GTK
+if [ -f /etc/skel/.config/gtk-3.0/grainy-texture.svg ]; then
+    rsvg-convert -w 512 -h 512 -f png -o /etc/skel/.config/gtk-3.0/grainy-texture.png /etc/skel/.config/gtk-3.0/grainy-texture.svg
+fi
+
+if [ -f /etc/skel/.config/gtk-4.0/grainy-texture.svg ]; then
+    rsvg-convert -w 512 -h 512 -f png -o /etc/skel/.config/gtk-4.0/grainy-texture.png /etc/skel/.config/gtk-4.0/grainy-texture.svg
+fi
