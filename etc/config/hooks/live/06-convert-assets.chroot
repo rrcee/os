@@ -1,0 +1,27 @@
+#!/bin/sh
+
+set -e
+
+echo "P: Converting SVG assets to PNG..."
+
+# Convert branding assets
+if [ -f /usr/share/plymouth/themes/babu/logo.svg ]; then
+    rsvg-convert -a -w 128 -h 128 /usr/share/plymouth/themes/babu/logo.svg -o /usr/share/plymouth/themes/babu/logo.png
+fi
+
+if [ -f /usr/share/backgrounds/babu-wallpaper.svg ]; then
+    rsvg-convert -a -w 3840 -h 2160 /usr/share/backgrounds/babu-wallpaper.svg -o /usr/share/backgrounds/babu-wallpaper.png
+fi
+
+if [ -f /usr/share/backgrounds/babu-secondary.svg ]; then
+    rsvg-convert -a -w 3840 -h 2160 /usr/share/backgrounds/babu-secondary.svg -o /usr/share/backgrounds/babu-secondary.png
+fi
+
+# Grainy textures for GTK
+if [ -f /etc/skel/.config/gtk-3.0/grainy-texture.svg ]; then
+    rsvg-convert -a -w 256 -h 256 /etc/skel/.config/gtk-3.0/grainy-texture.svg -o /etc/skel/.config/gtk-3.0/grainy-texture.png
+fi
+
+if [ -f /etc/skel/.config/gtk-4.0/grainy-texture.svg ]; then
+    rsvg-convert -a -w 256 -h 256 /etc/skel/.config/gtk-4.0/grainy-texture.svg -o /etc/skel/.config/gtk-4.0/grainy-texture.png
+fi
