@@ -1,0 +1,11 @@
+.glass {
+    background-color: rgba(245, 245, 220, 0.7);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 182, 193, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+window {
+    background-image: url("grainy-texture.png");
+    background-repeat: repeat;
+}
