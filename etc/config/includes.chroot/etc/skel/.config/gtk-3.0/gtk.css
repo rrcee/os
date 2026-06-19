@@ -1,0 +1,19 @@
+/* Babu OS GTK 3.0 Custom Styles */
+
+/* Grainy Texture Overlay */
+window.background {
+    background-image: url("grainy-texture.png");
+    background-repeat: repeat;
+}
+
+/* Glassmorphism Hints */
+.glass {
+    background-color: rgba(245, 245, 220, 0.7); /* Warm Beige with transparency */
+    border-radius: 12px;
+    border: 1px solid rgba(255, 182, 193, 0.3); /* Soft Baby Pink border */
+}
+
+/* Rounded Corners for everything */
+window, .window-frame {
+    border-radius: 12px;
+}

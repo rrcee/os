@@ -1,0 +1,44 @@
+#!/bin/sh
+
+set -e
+
+echo "Applying Babu OS branding..."
+
+# Update os-release
+sed -i 's/NAME="elementary OS"/NAME="Babu OS"/' /etc/os-release
+sed -i 's/PRETTY_NAME="elementary OS 8"/PRETTY_NAME="Babu OS 1.0"/' /etc/os-release
+sed -i 's/ID=elementary/ID=babu/' /etc/os-release
+sed -i 's/ID_LIKE=ubuntu/ID_LIKE="ubuntu debian"/' /etc/os-release
+sed -i 's/VERSION_ID="8"/VERSION_ID="1.0"/' /etc/os-release
+sed -i 's/VERSION="8 (Circe)"/VERSION="1.0 (Babu)"/' /etc/os-release
+sed -i 's/VERSION_CODENAME=circe/VERSION_CODENAME=babu/' /etc/os-release
+sed -i 's/HOME_URL="https:\/\/elementary.io\/"/HOME_URL="https:\/\/babu-os.com\/"/' /etc/os-release
+
+# Update lsb-release
+cat << EOF > /etc/lsb-release
+DISTRIB_ID=Babu
+DISTRIB_RELEASE=1.0
+DISTRIB_CODENAME=babu
+DISTRIB_DESCRIPTION="Babu OS 1.0"
+EOF
+
+# Set hostname
+echo "babu" > /etc/hostname
+
+# Update issue
+echo "Babu OS 1.0 \n \l" > /etc/issue
+echo "Built Different." >> /etc/issue
+echo "" >> /etc/issue
+
+echo "Babu OS 1.0" > /etc/issue.net
+echo "Built Different." >> /etc/issue.net
+
+# Brand Ubiquity
+if [ -d /usr/share/ubiquity-slideshow ]; then
+    find /usr/share/ubiquity-slideshow -type f -exec sed -i 's/elementary OS/Babu OS/g' {} +
+fi
+
+if [ -f /usr/share/pixmaps/ubuntu-logo.png ]; then
+    # We will replace this later with our own logo
+    echo "Ubiquity logo placeholder"
+fi
