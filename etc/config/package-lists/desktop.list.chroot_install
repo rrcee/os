@@ -3,5 +3,10 @@ elementary-desktop
 elementary-minimal
 elementary-standard
 
+# Babu OS additions
+librsvg2-bin
+fonts-inter
+fonts-roboto
+
 @XORG_HWE
 @KERNEL_HEADERS
