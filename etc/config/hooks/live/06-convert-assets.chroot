@@ -1,0 +1,24 @@
+#!/bin/sh
+
+set -e
+
+# Convert SVG assets to PNG
+# Wallpaper
+if [ -f /usr/share/backgrounds/babu-wallpaper.svg ]; then
+    rsvg-convert -w 1920 -h 1080 -f png -o /usr/share/backgrounds/babu-wallpaper.png /usr/share/backgrounds/babu-wallpaper.svg
+fi
+
+if [ -f /usr/share/backgrounds/babu-secondary.svg ]; then
+    rsvg-convert -w 1920 -h 1080 -f png -o /usr/share/backgrounds/babu-secondary.png /usr/share/backgrounds/babu-secondary.svg
+fi
+
+# Plymouth logo
+if [ -f /usr/share/plymouth/themes/babu/logo.svg ]; then
+    rsvg-convert -w 512 -h 512 -f png -o /usr/share/plymouth/themes/babu/logo.png /usr/share/plymouth/themes/babu/logo.svg
+fi
+
+# Grainy textures for GTK
+find /etc/skel/.config/gtk-3.0 /etc/skel/.config/gtk-4.0 -name "grainy-texture.svg" | while read -r svg; do
+    png="${svg%.svg}.png"
+    rsvg-convert -w 256 -h 256 -f png -o "$png" "$svg"
+done

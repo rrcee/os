@@ -1,0 +1,19 @@
+[org.gnome.desktop.interface]
+font-name='Inter 10'
+monospace-font-name='Roboto Mono 10'
+gtk-theme='io.elementary.stylesheet.blueberry'
+icon-theme='elementary'
+cursor-theme='elementary'
+
+[org.pantheon.desktop.gala.appearance]
+button-layout='close,minimize,maximize:menu'
+
+[net.launchpad.plank.dock.settings]
+theme='Matte'
+
+[org.gnome.desktop.background]
+picture-uri='file:///usr/share/backgrounds/babu-wallpaper.png'
+picture-uri-dark='file:///usr/share/backgrounds/babu-wallpaper.png'
+
+[org.gnome.desktop.screensaver]
+picture-uri='file:///usr/share/backgrounds/babu-wallpaper.png'
