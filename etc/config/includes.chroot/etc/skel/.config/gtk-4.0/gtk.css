@@ -1,0 +1,22 @@
+/* Babu OS Custom Styles */
+
+.glass {
+    background-color: rgba(245, 245, 220, 0.7); /* Warm Beige with transparency */
+    border-radius: 12px;
+    border: 1px solid rgba(255, 182, 193, 0.3); /* Soft Baby Pink border hint */
+    backdrop-filter: blur(10px);
+}
+
+window {
+    background-image: url("grainy-texture.png");
+    background-repeat: repeat;
+    border-radius: 12px;
+}
+
+headerbar {
+    border-radius: 12px 12px 0 0;
+}
+
+button {
+    border-radius: 8px;
+}

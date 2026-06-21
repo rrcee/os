@@ -1,0 +1,16 @@
+#!/bin/sh
+
+set -e
+
+# Convert SVG assets to PNG
+if command -v rsvg-convert > /dev/null; then
+    rsvg-convert -o /usr/share/backgrounds/babu-wallpaper.png /usr/share/backgrounds/babu-wallpaper.svg
+    rsvg-convert -o /usr/share/plymouth/themes/babu/logo.png /usr/share/plymouth/themes/babu/logo.svg
+
+    # Grainy texture for GTK themes
+    rsvg-convert -o /etc/skel/.config/gtk-3.0/grainy-texture.png /etc/skel/.config/gtk-3.0/grainy-texture.svg
+    mkdir -p /etc/skel/.config/gtk-4.0/
+    cp /etc/skel/.config/gtk-3.0/grainy-texture.png /etc/skel/.config/gtk-4.0/grainy-texture.png
+else
+    echo "Warning: rsvg-convert not found, skipping asset conversion."
+fi
