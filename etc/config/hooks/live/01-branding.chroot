@@ -1,0 +1,50 @@
+#!/bin/sh
+
+set -e
+
+# --- System Branding ---
+sed -i 's/^NAME=.*/NAME="Babu OS"/' /etc/os-release
+sed -i 's/^PRETTY_NAME=.*/PRETTY_NAME="Babu OS"/' /etc/os-release
+sed -i 's/^ID=.*/ID=babu/' /etc/os-release
+sed -i '/^ID_LIKE=/d' /etc/os-release
+echo 'ID_LIKE="ubuntu debian"' >> /etc/os-release
+sed -i 's/^HOME_URL=.*/HOME_URL="https:\/\/babu-os.org\/"/' /etc/os-release
+
+echo 'DISTRIB_ID=Babu' > /etc/lsb-release
+echo 'DISTRIB_RELEASE=1.0' >> /etc/lsb-release
+echo 'DISTRIB_CODENAME=babu' >> /etc/lsb-release
+echo 'DISTRIB_DESCRIPTION="Babu OS 1.0"' >> /etc/lsb-release
+
+echo 'Babu OS 1.0 \n \l' > /etc/issue
+echo 'Babu OS 1.0 \n \l' > /etc/issue.net
+
+# Slogan
+echo "Built Different." >> /etc/issue
+echo "Built Different." >> /etc/issue.net
+
+# Hostname
+echo "babu" > /etc/hostname
+
+# Ubiquity Branding
+if [ -d /usr/share/ubiquity-slideshow ]; then
+    find /usr/share/ubiquity-slideshow -type f -exec sed -i 's/elementary OS/Babu OS/g' {} +
+fi
+
+# Overwrite logos in place
+find /usr/share/pixmaps -name "*elementary*" -exec rename 's/elementary/babu/' {} + || true
+
+# --- Asset Conversion (Moved from 06) ---
+# Wallpapers
+rsvg-convert -f png -o /usr/share/backgrounds/babu-wallpaper.png /usr/share/backgrounds/babu-wallpaper.svg
+rsvg-convert -f png -o /usr/share/backgrounds/babu-secondary.png /usr/share/backgrounds/babu-secondary.svg
+
+# Plymouth Logo
+rsvg-convert -f png -o /usr/share/plymouth/themes/babu/logo.png /usr/share/plymouth/themes/babu/logo.svg
+
+# Grainy Textures for GTK
+if [ -d /etc/skel/.config/gtk-3.0 ]; then
+    rsvg-convert -f png -o /etc/skel/.config/gtk-3.0/grainy-texture.png /etc/skel/.config/gtk-3.0/grainy-texture.svg
+fi
+if [ -d /etc/skel/.config/gtk-4.0 ]; then
+    rsvg-convert -f png -o /etc/skel/.config/gtk-4.0/grainy-texture.png /etc/skel/.config/gtk-4.0/grainy-texture.svg
+fi
