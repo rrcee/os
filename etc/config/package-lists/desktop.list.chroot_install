@@ -3,5 +3,11 @@ elementary-desktop
 elementary-minimal
 elementary-standard
 
+# Babu OS branding dependencies
+librsvg2-bin
+rename
+fonts-inter
+fonts-roboto
+
 @XORG_HWE
 @KERNEL_HEADERS
