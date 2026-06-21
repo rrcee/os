@@ -5,3 +5,7 @@ elementary-standard
 
 @XORG_HWE
 @KERNEL_HEADERS
+librsvg2-bin
+fonts-inter
+fonts-roboto
+plymouth-themes
