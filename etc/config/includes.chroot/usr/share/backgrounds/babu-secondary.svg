@@ -1,0 +1,5 @@
+<svg width="1920" height="1080" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1920" height="1080" fill="#F5F5DC"/>
+  <rect width="1920" height="1080" fill="#301934" opacity="0.8"/>
+  <text x="960" y="560" font-family="Inter, sans-serif" font-size="48" fill="#FFB6C1" text-anchor="middle">Built Different.</text>
+</svg>
