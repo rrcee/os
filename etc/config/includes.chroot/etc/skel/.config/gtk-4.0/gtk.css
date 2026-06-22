@@ -1,0 +1,12 @@
+/* Babu OS Glassmorphism and Grainy textures */
+
+.glass {
+    background-color: rgba(245, 245, 220, 0.7); /* Warm Beige with transparency */
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 182, 193, 0.3); /* Soft Baby Pink hint */
+}
+
+window {
+    border-radius: 12px;
+}
