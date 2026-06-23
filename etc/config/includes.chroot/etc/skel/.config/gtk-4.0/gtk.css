@@ -1,0 +1,15 @@
+.glass {
+    background-color: rgba(245, 245, 220, 0.7);
+    border: 1px solid rgba(255, 182, 193, 0.3);
+    border-radius: 12px;
+}
+
+.grainy {
+    background-image: linear-gradient(rgba(48, 25, 52, 0.05) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(48, 25, 52, 0.05) 1px, transparent 1px);
+    background-size: 2px 2px;
+}
+
+window {
+    border-radius: 12px;
+}
