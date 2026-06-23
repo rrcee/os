@@ -1,0 +1,25 @@
+/* Babu OS Custom Styles (GTK 4.0) */
+
+/* Glassmorphism effect */
+.glass {
+    background: rgba(245, 245, 220, 0.7); /* Warm Beige with transparency */
+    border-radius: 12px;
+    border: 1px solid rgba(255, 182, 193, 0.3); /* Soft Baby Pink hint */
+}
+
+/* Rounded corners */
+window, .window-frame {
+    border-radius: 12px;
+}
+
+/* Grainy texture overlay simulation */
+.grainy {
+    background-image: linear-gradient(45deg, rgba(255,255,255,0.05) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0.05) 75%, transparent 75%, transparent);
+    background-size: 4px 4px;
+}
+
+/* Brand colors */
+selection {
+    background-color: #301934;
+    color: #F5F5DC;
+}

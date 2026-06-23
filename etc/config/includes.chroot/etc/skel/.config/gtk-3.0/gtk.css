@@ -1,0 +1,31 @@
+/* Babu OS Custom Styles */
+
+/* Glassmorphism effect */
+.glass {
+    background: rgba(245, 245, 220, 0.7); /* Warm Beige with transparency */
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 182, 193, 0.3); /* Soft Baby Pink hint */
+}
+
+/* Rounded corners for all windows */
+window, .window-frame {
+    border-radius: 12px;
+}
+
+/* Grainy texture overlay simulation (using a subtle gradient) */
+.grainy {
+    background-image: linear-gradient(45deg, rgba(255,255,255,0.05) 25%, transparent 25%, transparent 50%, rgba(255,255,255,0.05) 50%, rgba(255,255,255,0.05) 75%, transparent 75%, transparent);
+    background-size: 4px 4px;
+}
+
+/* Brand colors for selected items */
+selection {
+    background-color: #301934; /* Deep Royal Purple */
+    color: #F5F5DC; /* Warm Beige */
+}
+
+button.suggested-action {
+    background-color: #FFB6C1; /* Soft Baby Pink */
+    color: #301934;
+}

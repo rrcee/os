@@ -1,0 +1,28 @@
+#!/bin/bash
+
+set -e
+
+echo "Running post-installation hooks for Babu OS..."
+
+# 1. Compile GSettings schemas
+if [ -d /usr/share/glib-2.0/schemas ]; then
+    glib-compile-schemas /usr/share/glib-2.0/schemas
+fi
+
+# 2. Enable Babu boot message service
+if [ -f /etc/systemd/system/babu-boot.service ]; then
+    systemctl enable babu-boot.service || true
+fi
+
+# 3. Set default Plymouth theme
+if [ -d /usr/share/plymouth/themes/babu ]; then
+    update-alternatives --install /usr/share/plymouth/themes/default.plymouth default.plymouth /usr/share/plymouth/themes/babu/babu.plymouth 100
+    update-alternatives --set default.plymouth /usr/share/plymouth/themes/babu/babu.plymouth
+
+    # Update initramfs to include the theme if we're in the chroot
+    if command -v update-initramfs >/dev/null; then
+        update-initramfs -u -k all || true
+    fi
+fi
+
+echo "Post-installation hooks complete."
