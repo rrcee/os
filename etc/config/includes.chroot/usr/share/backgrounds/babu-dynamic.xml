@@ -1,0 +1,18 @@
+<static>
+  <duration>3600.0</duration>
+  <file>/usr/share/backgrounds/babu-wallpaper.png</file>
+</static>
+<transition>
+  <duration>5.0</duration>
+  <from>/usr/share/backgrounds/babu-wallpaper.png</from>
+  <to>/usr/share/backgrounds/babu-secondary.png</to>
+</transition>
+<static>
+  <duration>3600.0</duration>
+  <file>/usr/share/backgrounds/babu-secondary.png</file>
+</static>
+<transition>
+  <duration>5.0</duration>
+  <from>/usr/share/backgrounds/babu-secondary.png</from>
+  <to>/usr/share/backgrounds/babu-wallpaper.png</to>
+</transition>

@@ -1,0 +1,38 @@
+# Babu OS Plymouth Theme Script
+# Deep Royal Purple: #301934 (approx 0.188, 0.098, 0.204)
+
+Window.SetBackgroundTopColor(0.188, 0.098, 0.204);
+Window.SetBackgroundBottomColor(0.188, 0.098, 0.204);
+
+logo_filename = "logo.png";
+logo_image = Image(logo_filename);
+
+logo_sprite = Sprite(logo_image);
+logo_sprite.SetX(Window.GetWidth() / 2 - logo_image.GetWidth() / 2);
+logo_sprite.SetY(Window.GetHeight() / 2 - logo_image.GetHeight() / 2);
+
+message_sprite = Sprite();
+message_sprite.SetX(Window.GetWidth() / 2);
+message_sprite.SetY(Window.GetHeight() * 0.8);
+
+fun status_callback(status) {
+    # Optional: handle status updates
+}
+
+fun message_callback(text) {
+    message_image = Image.Text(text, 1, 1, 1); # White text
+    message_sprite.SetImage(message_image);
+    message_sprite.SetX(Window.GetWidth() / 2 - message_image.GetWidth() / 2);
+}
+
+Plymouth.SetUpdateStatusFunction(status_callback);
+Plymouth.SetMessageFunction(message_callback);
+
+progress = 0;
+fun refresh_callback() {
+    progress++;
+    opacity = 0.5 + 0.5 * Math.Sin(progress / 10);
+    logo_sprite.SetOpacity(opacity);
+}
+
+Plymouth.SetRefreshFunction(refresh_callback);
