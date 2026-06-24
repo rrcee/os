@@ -1,0 +1,21 @@
+/* Babu OS Custom Styles */
+
+.glass {
+    background: rgba(245, 245, 220, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 182, 193, 0.3);
+    border-radius: 12px;
+}
+
+window {
+    border-radius: 12px;
+}
+
+headerbar {
+    background: linear-gradient(to bottom, #301934, #1a0d1c);
+    border-radius: 12px 12px 0 0;
+}
+
+button {
+    border-radius: 8px;
+}
