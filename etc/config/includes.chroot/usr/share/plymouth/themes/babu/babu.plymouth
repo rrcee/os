@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Babu
+Description=Babu OS Animated Logo Theme
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/babu
+ScriptFile=/usr/share/plymouth/themes/babu/babu.script
