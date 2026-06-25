@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Babu OS
+Description=A theme that features a pulsing logo and custom messages.
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/babu
+ScriptFile=/usr/share/plymouth/themes/babu/babu.script

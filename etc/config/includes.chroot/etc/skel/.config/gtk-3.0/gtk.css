@@ -1,0 +1,26 @@
+/* Babu OS Glassmorphism and Rounded Corners */
+
+.glass {
+    background: rgba(245, 245, 220, 0.7); /* Warm Beige with transparency */
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 182, 193, 0.3); /* Soft Baby Pink hint */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+window {
+    border-radius: 12px;
+}
+
+/* Simulating Grainy Texture with a CSS linear-gradient trick */
+.grainy {
+    background-image:
+        linear-gradient(rgba(48, 25, 52, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(48, 25, 52, 0.05) 1px, transparent 1px);
+    background-size: 2px 2px;
+}
+
+/* Global rounded corners */
+decoration {
+    border-radius: 12px;
+}
