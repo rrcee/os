@@ -2,6 +2,11 @@
 elementary-desktop
 elementary-minimal
 elementary-standard
+fonts-inter
+fonts-roboto
+fonts-roboto-mono
+librsvg2-bin
+rename
 
 @XORG_HWE
 @KERNEL_HEADERS
