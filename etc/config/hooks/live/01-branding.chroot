@@ -1,0 +1,62 @@
+#!/bin/sh
+
+set -e
+
+echo "Applying Babu OS branding..."
+
+# Update hostname
+echo "babu" > /etc/hostname
+
+# Update /etc/os-release
+cat <<EOF > /etc/os-release
+PRETTY_NAME="Babu OS 1.0"
+NAME="Babu OS"
+VERSION_ID="1.0"
+VERSION="1.0 (babu)"
+ID=babu
+ID_LIKE=ubuntu
+HOME_URL="https://github.com/babu-os"
+SUPPORT_URL="https://github.com/babu-os"
+BUG_REPORT_URL="https://github.com/babu-os"
+PRIVACY_POLICY_URL="https://github.com/babu-os"
+VERSION_CODENAME=babu
+UBUNTU_CODENAME=noble
+LOGO=distributor-logo-babu
+EOF
+
+# Update /etc/lsb-release
+cat <<EOF > /etc/lsb-release
+DISTRIB_ID=babu
+DISTRIB_RELEASE=1.0
+DISTRIB_CODENAME=babu
+DISTRIB_DESCRIPTION="Babu OS 1.0"
+EOF
+
+# Update /etc/issue and /etc/issue.net
+echo "Babu OS 1.0 \n \l" > /etc/issue
+echo "Built Different." >> /etc/issue
+echo "" >> /etc/issue
+
+echo "Babu OS 1.0" > /etc/issue.net
+echo "Built Different." >> /etc/issue.net
+
+# Ubiquity branding
+if [ -d /usr/share/ubiquity-frontend-gtk ]; then
+    sed -i 's/elementary OS/Babu OS/g' /usr/share/ubiquity-frontend-gtk/ubiquity.glade || true
+fi
+
+# Asset conversion
+echo "Converting SVG assets to PNG..."
+if [ -x /usr/bin/rsvg-convert ]; then
+    # Convert wallpapers
+    find /usr/share/backgrounds -name "*.svg" -exec sh -c 'rsvg-convert -o "${1%.svg}.png" "$1"' _ {} \;
+
+    # Convert Plymouth logo
+    if [ -f /usr/share/plymouth/themes/babu/logo.svg ]; then
+        rsvg-convert -o /usr/share/plymouth/themes/babu/logo.png /usr/share/plymouth/themes/babu/logo.svg
+    fi
+else
+    echo "Warning: rsvg-convert not found, skipping asset conversion."
+fi
+
+echo "Babu OS branding applied successfully."
