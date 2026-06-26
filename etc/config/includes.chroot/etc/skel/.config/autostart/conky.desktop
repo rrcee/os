@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Exec=conky --daemonize --pause=5
+Hidden=false
+NoDisplay=false
+X-GNOME-Autostart-enabled=true
+Name=Babu Widgets
+Comment=Babu OS desktop widgets

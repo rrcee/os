@@ -1,0 +1,66 @@
+#!/bin/sh
+
+set -e
+
+NAME="@NAME@"
+VERSION="@VERSION@"
+CODENAME="@CODENAME@"
+BASECODENAME="@BASECODENAME@"
+
+echo "Setting up branding for $NAME $VERSION ($CODENAME)..."
+
+# Update /etc/os-release
+cat > etc/os-release <<EOF
+PRETTY_NAME="$NAME $VERSION"
+NAME="$NAME"
+VERSION_ID="$VERSION"
+VERSION="$VERSION ($CODENAME)"
+ID=babu
+ID_LIKE=ubuntu
+HOME_URL="https://github.com/babu-os"
+SUPPORT_URL="https://github.com/babu-os"
+BUG_REPORT_URL="https://github.com/babu-os"
+PRIVACY_POLICY_URL="https://github.com/babu-os"
+VERSION_CODENAME=$CODENAME
+UBUNTU_CODENAME=$BASECODENAME
+EOF
+
+# Update /etc/lsb-release
+cat > etc/lsb-release <<EOF
+DISTRIB_ID=Babu
+DISTRIB_RELEASE=$VERSION
+DISTRIB_CODENAME=$CODENAME
+DISTRIB_DESCRIPTION="$NAME $VERSION"
+EOF
+
+# Update /etc/issue and /etc/issue.net
+echo "$NAME $VERSION ($CODENAME) \\n \\l" > etc/issue
+echo "Built Different." >> etc/issue
+echo "" >> etc/issue
+
+echo "$NAME $VERSION ($CODENAME)" > etc/issue.net
+echo "Built Different." >> etc/issue.net
+echo "" >> etc/issue.net
+
+# Set hostname
+echo "babu" > etc/hostname
+
+# Update Ubiquity branding if it exists
+if [ -d usr/share/ubiquity-desktop ]; then
+    sed -i "s/elementary OS/$NAME/g" usr/share/ubiquity-desktop/desktop/*.desktop || true
+fi
+
+# Convert SVG assets to PNG (requires librsvg2-bin)
+if command -v rsvg-convert >/dev/null 2>&1; then
+    echo "Converting branding assets..."
+    for svg in usr/share/backgrounds/*.svg; do
+        png="\${svg%.svg}.png"
+        rsvg-convert -a -w 1920 -h 1080 -f png -o "\$png" "\$svg"
+    done
+
+    if [ -f usr/share/plymouth/themes/babu/logo.svg ]; then
+        rsvg-convert -a -w 512 -h 512 -f png -o usr/share/plymouth/themes/babu/logo.png usr/share/plymouth/themes/babu/logo.svg
+    fi
+else
+    echo "Warning: librsvg2-bin not found, skipping SVG conversion."
+fi
