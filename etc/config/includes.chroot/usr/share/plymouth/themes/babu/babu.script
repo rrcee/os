@@ -1,0 +1,36 @@
+# Set background colors (Deep Royal Purple)
+Window.SetBackgroundTopColor(0.188, 0.098, 0.204);
+Window.SetBackgroundBottomColor(0.188, 0.098, 0.204);
+
+# Load logo
+logo.image = Image("logo.png");
+logo.sprite = Sprite(logo.image);
+logo.sprite.SetX(Window.GetWidth() / 2 - logo.image.GetWidth() / 2);
+logo.sprite.SetY(Window.GetHeight() / 2 - logo.image.GetHeight() / 2);
+
+# Status messages
+fun status_callback(text) {
+  # Handle status updates if needed
+}
+
+fun message_callback(text) {
+  # text is from 'plymouth display-message'
+  # Here we could render the text on screen
+}
+
+Plymouth.SetUpdateStatusFunction(status_callback);
+Plymouth.SetMessageFunction(message_callback);
+
+# Logo pulsing effect
+logo.opacity = 1.0;
+logo.direction = -1;
+
+fun refresh_callback() {
+  logo.opacity += logo.direction * 0.02;
+  if (logo.opacity <= 0.3 || logo.opacity >= 1.0) {
+    logo.direction *= -1;
+  }
+  logo.sprite.SetOpacity(logo.opacity);
+}
+
+Plymouth.SetRefreshFunction(refresh_callback);
