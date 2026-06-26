@@ -1,0 +1,62 @@
+/* Babu OS Visual Identity */
+
+/* Colors */
+@define-color babu_purple #301934;
+@define-color babu_beige #F5F5DC;
+@define-color babu_pink #FFB6C1;
+@define-color babu_purple_dark #1e0f21;
+
+/* Global Window styling */
+window,
+.background {
+    border-radius: 12px;
+}
+
+/* Glassmorphism Effect */
+.glass,
+headerbar,
+.titlebar,
+messagedialog {
+    background-color: rgba(245, 245, 220, 0.7);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 182, 193, 0.3);
+    backdrop-filter: blur(10px);
+    color: @babu_purple;
+}
+
+/* Grainy Texture simulation */
+.grainy {
+    background-image: linear-gradient(to bottom, rgba(48, 25, 52, 0.05) 0%, rgba(48, 25, 52, 0.05) 100%),
+                      linear-gradient(to right, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.05) 100%);
+    background-blend-mode: overlay;
+}
+
+/* Override default Blue with Babu Purple */
+headerbar,
+.titlebar {
+    background: @babu_purple;
+    color: @babu_beige;
+}
+
+button.suggested-action {
+    background-color: @babu_purple;
+    color: @babu_beige;
+    border-radius: 8px;
+}
+
+button.suggested-action:hover {
+    background-color: @babu_purple_dark;
+}
+
+entry {
+    border-radius: 8px;
+    border-color: @babu_pink;
+}
+
+/* Rounded corners for various elements */
+button,
+entry,
+popover,
+menu {
+    border-radius: 8px;
+}
