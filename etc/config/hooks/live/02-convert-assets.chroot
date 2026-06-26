@@ -1,0 +1,4 @@
+#!/bin/bash
+rsvg-convert -w 256 -h 256 /usr/share/plymouth/themes/babu/logo.svg -o /usr/share/plymouth/themes/babu/logo.png
+rsvg-convert -w 1920 -h 1080 /usr/share/backgrounds/babu-wallpaper.svg -o /usr/share/backgrounds/babu-wallpaper.png
+rsvg-convert -w 1920 -h 1080 /usr/share/backgrounds/babu-secondary.svg -o /usr/share/backgrounds/babu-secondary.png

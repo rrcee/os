@@ -1,0 +1,42 @@
+#!/bin/bash
+
+set -e
+
+echo "P: Updating system branding..."
+
+NAME="@NAME@"
+VERSION="@VERSION@"
+CODENAME="@CODENAME@"
+
+# Update /etc/os-release
+cat > /etc/os-release <<EOF
+PRETTY_NAME="$NAME $VERSION ($CODENAME)"
+NAME="$NAME"
+VERSION_ID="$VERSION"
+VERSION="$VERSION ($CODENAME)"
+ID=babu
+ID_LIKE=ubuntu
+HOME_URL="https://babu-os.org/"
+SUPPORT_URL="https://babu-os.org/support"
+BUG_REPORT_URL="https://babu-os.org/issues"
+PRIVACY_POLICY_URL="https://babu-os.org/privacy"
+VERSION_CODENAME=$CODENAME
+UBUNTU_CODENAME=noble
+EOF
+
+# Update /etc/lsb-release
+cat > /etc/lsb-release <<EOF
+DISTRIB_ID=Babu
+DISTRIB_RELEASE=$VERSION
+DISTRIB_CODENAME=$CODENAME
+DISTRIB_DESCRIPTION="$NAME $VERSION"
+EOF
+
+# Set hostname
+echo "babu" > /etc/hostname
+
+# Update /etc/issue and /etc/issue.net
+echo "$NAME $VERSION \n \l" > /etc/issue
+echo "$NAME $VERSION" > /etc/issue.net
+echo "Built Different." >> /etc/issue
+echo "Built Different." >> /etc/issue.net

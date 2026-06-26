@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Exec=conky -p 10
+Hidden=false
+NoDisplay=false
+X-GNOME-Autostart-enabled=true
+Name=Conky
+Comment=Desktop Widget
