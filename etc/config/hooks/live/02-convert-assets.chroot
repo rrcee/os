@@ -1,0 +1,13 @@
+#!/bin/sh
+
+set -e
+
+# Convert SVG assets to PNG
+rsvg-convert -w 1920 -h 1080 -f png -o /usr/share/backgrounds/babu-wallpaper.png /usr/share/backgrounds/babu-wallpaper.svg
+rsvg-convert -w 1920 -h 1080 -f png -o /usr/share/backgrounds/babu-secondary.png /usr/share/backgrounds/babu-secondary.svg
+rsvg-convert -w 512 -h 512 -f png -o /usr/share/plymouth/themes/babu/logo.png /usr/share/plymouth/themes/babu/logo.svg
+
+# Remove SVGs to save space
+rm /usr/share/backgrounds/babu-wallpaper.svg
+rm /usr/share/backgrounds/babu-secondary.svg
+rm /usr/share/plymouth/themes/babu/logo.svg

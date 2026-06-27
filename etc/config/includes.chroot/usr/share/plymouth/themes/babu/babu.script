@@ -1,0 +1,32 @@
+# Deep Royal Purple Background
+Window.SetBackgroundTopColor(0.188, 0.098, 0.204);
+Window.SetBackgroundBottomColor(0.188, 0.098, 0.204);
+
+logo_filename = "logo.png";
+logo_image = Image(logo_filename);
+logo_sprite = Sprite(logo_image);
+
+logo_sprite.SetX(Window.GetWidth() / 2 - logo_image.GetWidth() / 2);
+logo_sprite.SetY(Window.GetHeight() / 2 - logo_image.GetHeight() / 2);
+
+fun refresh_callback () {
+  # Simple pulsing effect
+  opacity = (Math.Sin(time / 2) + 1) / 2 * 0.5 + 0.5;
+  logo_sprite.SetOpacity(opacity);
+}
+
+Plymouth.SetRefreshFunction(refresh_callback);
+
+# Message handling for fun loading messages
+message_sprite = Sprite();
+message_sprite.SetX(Window.GetWidth() / 2);
+message_sprite.SetY(Window.GetHeight() * 0.75);
+
+fun message_callback (text) {
+  message_image = Image.Text(text, 1, 1, 1); # White text
+  message_sprite.SetImage(message_image);
+  message_sprite.SetX(Window.GetWidth() / 2 - message_image.GetWidth() / 2);
+}
+
+Plymouth.SetUpdateStatusFunction(message_callback);
+Plymouth.SetMessageFunction(message_callback);
