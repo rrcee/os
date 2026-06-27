@@ -1,0 +1,5 @@
+<svg width="1920" height="1080" xmlns="http://www.w3.org/2000/svg">
+  <rect width="100%" height="100%" fill="#F5F5DC" />
+  <circle cx="960" cy="540" r="300" fill="#301934" opacity="0.1" />
+  <text x="50%" y="50%" font-family="Inter, sans-serif" font-size="80" fill="#301934" text-anchor="middle">Babu OS</text>
+</svg>
