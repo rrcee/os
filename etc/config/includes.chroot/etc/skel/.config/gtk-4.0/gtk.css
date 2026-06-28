@@ -1,0 +1,23 @@
+@define-color babu_purple #301934;
+@define-color babu_beige #F5F5DC;
+@define-color babu_pink #FFB6C1;
+
+.glass {
+    background-color: rgba(245, 245, 220, 0.7);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 182, 193, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+window, dialog {
+    border-radius: 12px;
+}
+
+headerbar {
+    background-color: @babu_purple;
+    color: @babu_beige;
+}
+
+button {
+    border-radius: 8px;
+}
