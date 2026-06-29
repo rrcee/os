@@ -1,0 +1,29 @@
+#!/bin/sh
+
+set -e
+
+# Convert SVG assets to PNG
+if [ -d /usr/share/babu/assets ]; then
+    for svg in /usr/share/babu/assets/*.svg; do
+        if [ -f "$svg" ]; then
+            png="${svg%.svg}.png"
+            rsvg-convert -o "$png" "$svg"
+        fi
+    done
+fi
+
+# Specifically handle Plymouth logo and backgrounds if they exist as SVGs
+# In Babu OS, we expect babu-wallpaper.svg, babu-secondary.svg, and logo.svg
+# in their respective inclusion paths or a central asset folder.
+
+# Assuming assets are placed in /usr/share/backgrounds/ and /usr/share/plymouth/themes/babu/
+for dir in /usr/share/backgrounds /usr/share/plymouth/themes/babu; do
+    if [ -d "$dir" ]; then
+        for svg in "$dir"/*.svg; do
+            if [ -f "$svg" ]; then
+                png="${svg%.svg}.png"
+                rsvg-convert -o "$png" "$svg"
+            fi
+        done
+    fi
+done
