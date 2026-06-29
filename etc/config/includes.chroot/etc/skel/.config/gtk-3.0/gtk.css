@@ -1,0 +1,44 @@
+/* Babu OS Custom Styles */
+
+@define-color babu_purple #301934;
+@define-color babu_beige #F5F5DC;
+@define-color babu_pink #FFB6C1;
+
+/* Glassmorphism class */
+.glass {
+    background-color: rgba(245, 245, 220, 0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 182, 193, 0.3);
+    border-radius: 12px;
+}
+
+/* Grainy texture simulation */
+.grainy {
+    background-image: linear-gradient(rgba(48, 25, 52, 0.8), rgba(48, 25, 52, 0.8)), url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Global rounded corners */
+window, dialog, .background {
+    border-radius: 12px;
+}
+
+headerbar {
+    background: @babu_purple;
+    color: @babu_beige;
+    border-radius: 12px 12px 0 0;
+}
+
+button {
+    border-radius: 8px;
+    background-color: @babu_beige;
+    color: @babu_purple;
+}
+
+button:hover {
+    background-color: @babu_pink;
+}
+
+entry {
+    border-radius: 8px;
+    border: 1px solid @babu_pink;
+}
