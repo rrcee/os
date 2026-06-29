@@ -1,0 +1,14 @@
+#!/bin/sh
+
+set -e
+
+# Convert SVG backgrounds to PNG
+for svg in /usr/share/backgrounds/*.svg; do
+    png="${svg%.svg}.png"
+    rsvg-convert -w 1920 -h 1080 -f png -o "$png" "$svg"
+done
+
+# Convert Plymouth logo to PNG
+if [ -f /usr/share/plymouth/themes/babu/logo.svg ]; then
+    rsvg-convert -w 512 -h 512 -f png -o /usr/share/plymouth/themes/babu/logo.png /usr/share/plymouth/themes/babu/logo.svg
+fi
