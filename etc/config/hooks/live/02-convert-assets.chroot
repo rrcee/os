@@ -1,0 +1,13 @@
+#!/bin/sh
+
+set -e
+
+# Convert SVG to PNG
+if [ -x /usr/bin/rsvg-convert ]; then
+    rsvg-convert -w 1920 -h 1080 -f png -o /usr/share/backgrounds/babu/babu-wallpaper.png /usr/share/backgrounds/babu/babu-wallpaper.svg
+    rsvg-convert -w 256 -h 256 -f png -o /usr/share/plymouth/themes/babu/logo.png /usr/share/plymouth/themes/babu/logo.svg
+fi
+
+# Clean up SVG source if needed (optional)
+# rm /usr/share/backgrounds/babu/*.svg
+# rm /usr/share/plymouth/themes/babu/*.svg

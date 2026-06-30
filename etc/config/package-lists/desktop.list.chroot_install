@@ -5,3 +5,10 @@ elementary-standard
 
 @XORG_HWE
 @KERNEL_HEADERS
+
+# Babu OS extra packages
+librsvg2-bin
+rename
+fonts-inter
+fonts-roboto
+conky-all
