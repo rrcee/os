@@ -1,0 +1,25 @@
+#!/bin/bash
+
+set -e
+
+echo "Converting SVG assets to PNG..."
+
+ASSET_DIR="/usr/share/backgrounds"
+LOGO_DIR="/usr/share/plymouth/themes/babu"
+
+if [ -d "$ASSET_DIR" ]; then
+    for svg in "$ASSET_DIR"/*.svg; do
+        if [ -f "$svg" ]; then
+            png="${svg%.svg}.png"
+            echo "Converting $svg to $png"
+            rsvg-convert -w 1920 -h 1080 -a "$svg" -o "$png"
+        fi
+    done
+fi
+
+if [ -d "$LOGO_DIR" ]; then
+    if [ -f "$LOGO_DIR/logo.svg" ]; then
+        echo "Converting $LOGO_DIR/logo.svg to $LOGO_DIR/logo.png"
+        rsvg-convert -w 128 -h 128 -a "$LOGO_DIR/logo.svg" -o "$LOGO_DIR/logo.png"
+    fi
+fi
