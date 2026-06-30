@@ -1,0 +1,17 @@
+#!/bin/sh
+
+set -e
+
+# Compile GSettings schemas
+glib-compile-schemas /usr/share/glib-2.0/schemas/
+
+# Enable custom services
+systemctl enable babu-boot.service || true
+
+# Set default Plymouth theme
+update-alternatives --install /usr/share/plymouth/themes/default.plymouth default.plymouth /usr/share/plymouth/themes/babu/babu.plymouth 100
+update-alternatives --set default.plymouth /usr/share/plymouth/themes/babu/babu.plymouth
+
+# Update initramfs to include theme and branding
+# This is usually done by live-build, but we ensure it here
+update-initramfs -u -k all || true
