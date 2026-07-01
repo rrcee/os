@@ -1,0 +1,33 @@
+# Babu OS Plymouth Script
+
+# Deep Royal Purple: 48, 25, 52 -> 0.188, 0.098, 0.204
+Window.SetBackgroundTopColor(0.188, 0.098, 0.204);
+Window.SetBackgroundBottomColor(0.188, 0.098, 0.204);
+
+logo_image = Image("logo.png");
+logo_sprite = Sprite(logo_image);
+
+logo_sprite.SetX(Window.GetWidth()  / 2 - logo_image.GetWidth()  / 2);
+logo_sprite.SetY(Window.GetHeight() / 2 - logo_image.GetHeight() / 2);
+
+fun refresh_callback () {
+  # Simple pulsing effect
+  time = Math.Sin(Plymouth.GetTime() * 2);
+  opacity = 0.7 + (0.3 * time);
+  logo_sprite.SetOpacity(opacity);
+}
+
+Plymouth.SetRefreshFunction(refresh_callback);
+
+# Handle boot messages
+message_sprite = Sprite();
+message_sprite.SetX(Window.GetWidth() / 2);
+message_sprite.SetY(Window.GetHeight() * 0.8);
+
+fun display_message_callback (text) {
+  message_image = Image.Text(text, 1, 1, 1); # White text
+  message_sprite.SetImage(message_image);
+  message_sprite.SetX(Window.GetWidth() / 2 - message_image.GetWidth() / 2);
+}
+
+Plymouth.SetDisplayMessageFunction(display_message_callback);
