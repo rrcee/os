@@ -1,0 +1,34 @@
+#!/bin/sh
+
+set -e
+
+# update /etc/os-release
+cat <<EOF > /etc/os-release
+NAME="@NAME@"
+VERSION="@VERSION@"
+ID=babu
+ID_LIKE=ubuntu
+PRETTY_NAME="@NAME@ @VERSION@"
+VERSION_ID="@VERSION@"
+HOME_URL="https://babu-os.org/"
+SUPPORT_URL="https://babu-os.org/support"
+BUG_REPORT_URL="https://babu-os.org/issues"
+PRIVACY_POLICY_URL="https://babu-os.org/privacy"
+VERSION_CODENAME=@CODENAME@
+UBUNTU_CODENAME=@BASECODENAME@
+EOF
+
+# update /etc/lsb-release
+cat <<EOF > /etc/lsb-release
+DISTRIB_ID=Babu
+DISTRIB_RELEASE=@VERSION@
+DISTRIB_CODENAME=@CODENAME@
+DISTRIB_DESCRIPTION="@NAME@ @VERSION@"
+EOF
+
+# update hostname
+echo "babu" > /etc/hostname
+
+# update /etc/issue and /etc/issue.net
+printf "@NAME@ @VERSION@ \\\\n \\\\l\n\nBuilt Different.\n\n" > /etc/issue
+printf "@NAME@ @VERSION@\n\nBuilt Different.\n" > /etc/issue.net

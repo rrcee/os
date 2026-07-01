@@ -1,0 +1,4 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+  <path d="M256 64 C150 64 64 150 64 256 S150 448 256 448 S448 362 448 256 S362 64 256 64 Z" fill="#FFB6C1"/>
+  <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="Inter" font-size="200" fill="#301934">B</text>
+</svg>
