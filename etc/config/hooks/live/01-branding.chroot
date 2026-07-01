@@ -1,0 +1,35 @@
+#!/bin/sh
+
+set -e
+
+# Update os-release
+cat <<EOF > /etc/os-release
+NAME="@NAME@"
+VERSION="@VERSION@ (@CODENAME@)"
+ID=babu
+ID_LIKE=ubuntu
+PRETTY_NAME="@NAME@ @VERSION@"
+VERSION_ID="@VERSION@"
+HOME_URL="https://babuos.org/"
+SUPPORT_URL="https://babuos.org/support"
+BUG_REPORT_URL="https://babuos.org/issues"
+PRIVACY_POLICY_URL="https://babuos.org/privacy"
+VERSION_CODENAME="@CODENAME@"
+UBUNTU_CODENAME="@BASECODENAME@"
+EOF
+
+# Update lsb-release
+cat <<EOF > /etc/lsb-release
+DISTRIB_ID=babu
+DISTRIB_RELEASE=@VERSION@
+DISTRIB_CODENAME=@CODENAME@
+DISTRIB_DESCRIPTION="@NAME@ @VERSION@"
+EOF
+
+# Update issue
+printf "@NAME@ @VERSION@ \\n \\l\n" > /etc/issue
+echo "@NAME@ @VERSION@ (Built Different.)" > /etc/issue.net
+
+# Set hostname
+echo "babu" > /etc/hostname
+echo "127.0.1.1 babu" >> /etc/hosts
