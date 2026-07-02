@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Babu OS
+Description=A theme for Babu OS with a purple gradient and pulsing logo.
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/babu
+ScriptFile=/usr/share/plymouth/themes/babu/babu.script
