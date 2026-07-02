@@ -1,0 +1,18 @@
+#!/bin/sh
+
+set -e
+
+# Babu OS asset conversion script
+# Converts SVG assets to PNG during build
+
+# Convert logo
+rsvg-convert -w 512 -h 512 /usr/share/plymouth/themes/babu/logo.svg -o /usr/share/plymouth/themes/babu/logo.png
+
+# Convert wallpapers
+rsvg-convert -w 1920 -h 1080 /usr/share/backgrounds/babu-wallpaper.svg -o /usr/share/backgrounds/babu-wallpaper.png
+rsvg-convert -w 1920 -h 1080 /usr/share/backgrounds/babu-secondary.svg -o /usr/share/backgrounds/babu-secondary.png
+
+# Cleanup SVG
+rm /usr/share/plymouth/themes/babu/logo.svg
+rm /usr/share/backgrounds/babu-wallpaper.svg
+rm /usr/share/backgrounds/babu-secondary.svg
