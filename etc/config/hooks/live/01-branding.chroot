@@ -1,0 +1,36 @@
+#!/bin/sh
+
+set -e
+
+echo "P: Branding Babu OS..."
+
+# Update OS release info
+cat > /etc/os-release <<EOF
+PRETTY_NAME="@NAME@ @VERSION@"
+NAME="@NAME@"
+VERSION_ID="@VERSION@"
+VERSION="@VERSION@ (@CODENAME@)"
+ID=babu
+ID_LIKE=ubuntu
+HOME_URL="https://babu-os.org/"
+SUPPORT_URL="https://babu-os.org/support"
+BUG_REPORT_URL="https://babu-os.org/issues"
+PRIVACY_POLICY_URL="https://babu-os.org/privacy"
+VERSION_CODENAME=@CODENAME@
+UBUNTU_CODENAME=@BASECODENAME@
+EOF
+
+# Update LSB release info
+cat > /etc/lsb-release <<EOF
+DISTRIB_ID=Babu
+DISTRIB_RELEASE=@VERSION@
+DISTRIB_CODENAME=@CODENAME@
+DISTRIB_DESCRIPTION="@NAME@ @VERSION@"
+EOF
+
+# Set hostname
+echo "babu" > /etc/hostname
+
+# Update issue and motd
+printf "@NAME@ @VERSION@ \\\\n \\\\l\n\nBuilt Different.\n\n" > /etc/issue
+printf "@NAME@ @VERSION@\n\nBuilt Different.\n\n" > /etc/issue.net
