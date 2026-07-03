@@ -1,0 +1,23 @@
+#!/bin/sh
+
+set -e
+
+echo "P: Converting SVG assets to PNG..."
+
+# Convert wallpapers
+if [ -d /usr/share/backgrounds ]; then
+    cd /usr/share/backgrounds
+    for svg in *.svg; do
+        if [ -f "$svg" ]; then
+            rsvg-convert -a -w 1920 "$svg" -o "${svg%.svg}.png"
+        fi
+    done
+fi
+
+# Convert Plymouth logo
+if [ -d /usr/share/plymouth/themes/babu ]; then
+    cd /usr/share/plymouth/themes/babu
+    if [ -f logo.svg ]; then
+        rsvg-convert -a -w 128 logo.svg -o logo.png
+    fi
+fi

@@ -3,5 +3,12 @@ elementary-desktop
 elementary-minimal
 elementary-standard
 
+conky-all
+librsvg2-bin
+rename
+fonts-inter
+fonts-roboto
+fonts-roboto-mono
+
 @XORG_HWE
 @KERNEL_HEADERS
