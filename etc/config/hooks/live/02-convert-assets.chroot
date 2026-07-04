@@ -1,0 +1,14 @@
+#!/bin/sh
+
+set -e
+
+# Convert backgrounds
+rsvg-convert -f png -o /usr/share/backgrounds/babu-wallpaper.png /usr/share/backgrounds/babu-wallpaper.svg
+rsvg-convert -f png -o /usr/share/backgrounds/babu-secondary.png /usr/share/backgrounds/babu-secondary.svg
+
+# Convert Plymouth logo
+rsvg-convert -f png -o /usr/share/plymouth/themes/babu/logo.png /usr/share/plymouth/themes/babu/logo.svg
+
+# Clean up SVGs to save space
+rm /usr/share/backgrounds/*.svg
+rm /usr/share/plymouth/themes/babu/*.svg
