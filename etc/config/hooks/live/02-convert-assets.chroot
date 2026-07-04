@@ -1,0 +1,24 @@
+#!/bin/sh
+
+set -e
+
+echo "P: Converting SVG assets to PNG..."
+
+# Convert backgrounds
+if [ -f /usr/share/backgrounds/babu-wallpaper.svg ]; then
+    rsvg-convert -w 3840 -h 2160 -f png -o /usr/share/backgrounds/babu-wallpaper.png /usr/share/backgrounds/babu-wallpaper.svg
+fi
+
+if [ -f /usr/share/backgrounds/babu-secondary.svg ]; then
+    rsvg-convert -w 3840 -h 2160 -f png -o /usr/share/backgrounds/babu-secondary.png /usr/share/backgrounds/babu-secondary.svg
+fi
+
+# Convert Plymouth logo
+if [ -f /usr/share/plymouth/themes/babu/logo.svg ]; then
+    rsvg-convert -w 256 -h 256 -f png -o /usr/share/plymouth/themes/babu/logo.png /usr/share/plymouth/themes/babu/logo.svg
+fi
+
+# Convert Plymouth background
+if [ -f /usr/share/plymouth/themes/babu/background.svg ]; then
+    rsvg-convert -w 1920 -h 1080 -f png -o /usr/share/plymouth/themes/babu/background.png /usr/share/plymouth/themes/babu/background.svg
+fi

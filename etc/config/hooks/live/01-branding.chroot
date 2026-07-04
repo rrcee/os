@@ -1,0 +1,42 @@
+#!/bin/bash
+
+set -e
+
+echo "P: Applying Babu OS branding..."
+
+# Branding variables (placeholders replaced by etc/auto/config)
+NAME="@NAME@"
+VERSION="@VERSION@"
+CODENAME="@CODENAME@"
+BASECODENAME="@BASECODENAME@"
+
+# Update /etc/os-release
+cat <<EOF > /etc/os-release
+NAME="${NAME}"
+VERSION="${VERSION} (${CODENAME})"
+ID=babu
+ID_LIKE=ubuntu
+PRETTY_NAME="${NAME} ${VERSION}"
+VERSION_ID="${VERSION}"
+HOME_URL="https://elementary.io/"
+SUPPORT_URL="https://elementary.io/support"
+BUG_REPORT_URL="https://github.com/elementary/os/issues"
+PRIVACY_POLICY_URL="https://elementary.io/privacy-policy"
+VERSION_CODENAME=${CODENAME}
+UBUNTU_CODENAME=${BASECODENAME}
+EOF
+
+# Update /etc/lsb-release
+cat <<EOF > /etc/lsb-release
+DISTRIB_ID=Babu
+DISTRIB_RELEASE=${VERSION}
+DISTRIB_CODENAME=${CODENAME}
+DISTRIB_DESCRIPTION="${NAME} ${VERSION}"
+EOF
+
+# Set hostname
+echo "babu" > /etc/hostname
+
+# Update /etc/issue and /etc/issue.net
+printf "${NAME} ${VERSION} \\\\n \\\\l\n\nBuilt Different.\n\n" > /etc/issue
+printf "${NAME} ${VERSION}\n\nBuilt Different.\n" > /etc/issue.net
