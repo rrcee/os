@@ -1,0 +1,19 @@
+#!/bin/sh
+
+set -e
+
+# Convert SVG assets to PNG
+if [ -d /usr/share/backgrounds ]; then
+    cd /usr/share/backgrounds
+    for svg in *.svg; do
+        png=$(basename "$svg" .svg).png
+        rsvg-convert -o "$png" "$svg"
+    done
+fi
+
+if [ -d /usr/share/plymouth/themes/babu ]; then
+    cd /usr/share/plymouth/themes/babu
+    if [ -f logo.svg ]; then
+        rsvg-convert -w 128 -h 128 -o logo.png logo.svg
+    fi
+fi
