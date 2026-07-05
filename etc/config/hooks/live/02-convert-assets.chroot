@@ -1,0 +1,13 @@
+#!/bin/sh
+
+set -e
+
+# Convert SVGs to PNGs
+rsvg-convert -o /usr/share/backgrounds/babu-wallpaper.png /usr/share/backgrounds/babu-wallpaper.svg
+rsvg-convert -o /usr/share/backgrounds/babu-secondary.png /usr/share/backgrounds/babu-secondary.svg
+rsvg-convert -o /usr/share/plymouth/themes/babu/logo.png /usr/share/plymouth/themes/babu/logo.svg
+
+# Clean up SVGs
+rm /usr/share/backgrounds/babu-wallpaper.svg
+rm /usr/share/backgrounds/babu-secondary.svg
+rm /usr/share/plymouth/themes/babu/logo.svg
