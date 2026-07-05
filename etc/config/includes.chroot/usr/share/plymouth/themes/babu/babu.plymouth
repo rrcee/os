@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Babu OS
+Description=A theme for Babu OS with Deep Royal Purple and Soft Baby Pink.
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/babu
+ScriptFile=/usr/share/plymouth/themes/babu/babu.script
