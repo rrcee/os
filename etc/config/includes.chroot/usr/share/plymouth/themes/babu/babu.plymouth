@@ -1,0 +1,8 @@
+[Plymouth Theme]
+Name=Babu OS
+Description=A playful theme with a purple gradient and animated logo.
+ModuleName=script
+
+[script]
+ImageDir=/usr/share/plymouth/themes/babu
+ScriptFile=/usr/share/plymouth/themes/babu/babu.script

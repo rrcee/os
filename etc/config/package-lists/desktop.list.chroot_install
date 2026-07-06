@@ -3,5 +3,13 @@ elementary-desktop
 elementary-minimal
 elementary-standard
 
+# Babu OS additions
+conky-all
+librsvg2-bin
+rename
+fonts-inter
+fonts-roboto
+fonts-roboto-mono
+
 @XORG_HWE
 @KERNEL_HEADERS
