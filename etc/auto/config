@@ -73,3 +73,12 @@ sed -i "s/@DATE/$DATE/" config/includes.binary/.disk/info
 
 sed -i "s/@XORG_HWE/$XORG_HWE/" config/package-lists/desktop.list.chroot_install
 sed -i "s/@KERNEL_HEADERS/linux-headers-$KERNEL_FLAVORS/" config/package-lists/desktop.list.chroot_install
+
+# Inject branding into hooks
+for hook in config/hooks/live/*.chroot; do
+    [ -f "$hook" ] || continue
+    sed -i "s/@NAME@/$NAME/g" "$hook"
+    sed -i "s/@VERSION@/$VERSION/g" "$hook"
+    sed -i "s/@CODENAME@/$CODENAME/g" "$hook"
+    sed -i "s/@BASECODENAME@/$BASECODENAME/g" "$hook"
+done
