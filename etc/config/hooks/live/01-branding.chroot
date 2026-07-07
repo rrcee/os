@@ -1,0 +1,41 @@
+#!/bin/sh
+
+set -e
+
+echo "P: Setting up Babu OS branding..."
+
+NAME="@NAME@"
+VERSION="@VERSION@"
+CODENAME="@CODENAME@"
+BASECODENAME="@BASECODENAME@"
+
+# Set hostname
+echo "babu" > /etc/hostname
+
+# Update os-release
+cat << EOF > /etc/os-release
+PRETTY_NAME="$NAME $VERSION"
+NAME="$NAME"
+VERSION_ID="$VERSION"
+VERSION="$VERSION ($CODENAME)"
+ID=babu
+ID_LIKE=ubuntu
+HOME_URL="https://github.com/elementary/os"
+SUPPORT_URL="https://github.com/elementary/os"
+BUG_REPORT_URL="https://github.com/elementary/os"
+PRIVACY_POLICY_URL="https://github.com/elementary/os"
+VERSION_CODENAME=$CODENAME
+UBUNTU_CODENAME=$BASECODENAME
+EOF
+
+# Update lsb-release
+cat << EOF > /etc/lsb-release
+DISTRIB_ID=Babu
+DISTRIB_RELEASE=$VERSION
+DISTRIB_CODENAME=$CODENAME
+DISTRIB_DESCRIPTION="$NAME $VERSION"
+EOF
+
+# Update issue and issue.net
+printf "$NAME $VERSION ($CODENAME) \\\\n \\\\l\n\nBuilt Different.\n\n" > /etc/issue
+printf "$NAME $VERSION ($CODENAME)\n\nBuilt Different.\n\n" > /etc/issue.net
