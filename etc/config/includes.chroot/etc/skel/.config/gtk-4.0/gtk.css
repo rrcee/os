@@ -1,0 +1,36 @@
+@define-color babu_purple #301934;
+@define-color babu_beige #F5F5DC;
+@define-color babu_pink #FFB6C1;
+
+window.background {
+    background-color: @babu_purple;
+    background-image: linear-gradient(rgba(245, 245, 220, 0.05), rgba(245, 245, 220, 0.05)), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
+}
+
+.glass {
+    background-color: rgba(245, 245, 220, 0.7);
+    border-radius: 12px;
+    border: 1px solid rgba(255, 182, 193, 0.3);
+    backdrop-filter: blur(10px);
+}
+
+headerbar {
+    background-color: @babu_purple;
+    color: @babu_beige;
+    border-bottom: 1px solid @babu_pink;
+}
+
+button {
+    border-radius: 12px;
+    background-color: rgba(245, 245, 220, 0.1);
+    border: 1px solid rgba(255, 182, 193, 0.2);
+}
+
+button:hover {
+    background-color: rgba(255, 182, 193, 0.2);
+}
+
+entry {
+    border-radius: 12px;
+    border: 1px solid @babu_pink;
+}
