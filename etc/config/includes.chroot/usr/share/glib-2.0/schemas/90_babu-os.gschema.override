@@ -1,0 +1,20 @@
+[org.gnome.desktop.interface]
+font-name='Inter 10'
+document-font-name='Inter 10'
+monospace-font-name='Roboto Mono 10'
+gtk-theme='io.elementary.stylesheet.blueberry'
+icon-theme='elementary'
+cursor-theme='elementary'
+color-scheme='prefer-dark'
+
+[org.gnome.desktop.wm.preferences]
+titlebar-font='Inter Bold 10'
+button-layout='close,minimize,maximize:menu'
+
+[org.gnome.desktop.background]
+picture-uri='file:///usr/share/backgrounds/babu-dynamic.xml'
+picture-uri-dark='file:///usr/share/backgrounds/babu-dynamic.xml'
+picture-options='zoom'
+
+[net.launchpad.plank.dock.settings]
+theme='Matte'

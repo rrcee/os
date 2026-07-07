@@ -1,0 +1,19 @@
+#!/bin/sh
+
+set -e
+
+# Convert SVG assets to PNG
+# Wallpaper
+if [ -f /usr/share/backgrounds/babu-wallpaper.svg ]; then
+    rsvg-convert -w 3840 -h 2160 -f png -o /usr/share/backgrounds/babu-wallpaper.png /usr/share/backgrounds/babu-wallpaper.svg
+fi
+
+if [ -f /usr/share/backgrounds/babu-secondary.svg ]; then
+    rsvg-convert -w 3840 -h 2160 -f png -o /usr/share/backgrounds/babu-secondary.png /usr/share/backgrounds/babu-secondary.svg
+fi
+
+# Plymouth Logo
+PLYMOUTH_DIR="/usr/share/plymouth/themes/babu"
+if [ -f "${PLYMOUTH_DIR}/logo.svg" ]; then
+    rsvg-convert -w 512 -h 512 -f png -o "${PLYMOUTH_DIR}/logo.png" "${PLYMOUTH_DIR}/logo.svg"
+fi
