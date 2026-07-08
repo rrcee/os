@@ -5,3 +5,11 @@ elementary-standard
 
 @XORG_HWE
 @KERNEL_HEADERS
+
+# Babu OS requirements
+conky-all
+librsvg2-bin
+rename
+fonts-inter
+fonts-roboto
+fonts-noto-mono
