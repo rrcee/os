@@ -1,0 +1,36 @@
+#!/bin/sh
+
+set -e
+
+# Branding
+cat > /etc/os-release <<EOF
+NAME="@NAME@"
+VERSION="@VERSION@"
+ID=babu
+ID_LIKE=ubuntu
+PRETTY_NAME="@NAME@ @VERSION@"
+VERSION_ID="@VERSION@"
+HOME_URL="https://babu-os.org/"
+SUPPORT_URL="https://babu-os.org/support"
+BUG_REPORT_URL="https://babu-os.org/issues"
+PRIVACY_POLICY_URL="https://babu-os.org/privacy"
+VERSION_CODENAME="@CODENAME@"
+UBUNTU_CODENAME="@BASECODENAME@"
+EOF
+
+cat > /etc/lsb-release <<EOF
+DISTRIB_ID=Babu
+DISTRIB_RELEASE=@VERSION@
+DISTRIB_CODENAME=@CODENAME@
+DISTRIB_DESCRIPTION="@NAME@ @VERSION@"
+EOF
+
+# Issue
+printf "@NAME@ @VERSION@ \\n \\l\n" > /etc/issue
+echo "Built Different." >> /etc/issue
+echo "" >> /etc/issue
+
+cp /etc/issue /etc/issue.net
+
+# Hostname
+echo "babu" > /etc/hostname
